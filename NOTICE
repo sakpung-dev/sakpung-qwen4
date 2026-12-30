@@ -1,0 +1,49 @@
+SAKPUNG Qwen4 CUDA inference engine
+Copyright (c) 2026 SAKPUNG Contributors (https://sakpung.com)
+Licensed under the Apache License, Version 2.0.
+
+This repository contains the runtime, CUDA kernels, tools and HTTP bridge.
+nlohmann/json 3.11.3 retains its MIT license and copyright notice.
+See THIRD_PARTY_NOTICES.md.
+
+The following attribution covers the separately distributed model artifacts
+supported by this runtime.
+
+SAKPUNG · Qwen4-35B-A3B-NVFP4
+Copyright (c) 2026 SAKPUNG (https://sakpung.com)
+
+This distribution is licensed under the Apache License, Version 2.0
+(see the accompanying LICENSE file).
+
+Upstream Attribution and Modifications:
+
+1. Base Model Architecture & Weights
+   - Source: Qwen/Qwen4-35B-A3B (Apache License 2.0)
+   - Original tokenizer, model configuration, generation configuration,
+     and base parameters originate from Qwen/Qwen4-35B-A3B.
+
+2. Routed MoE NVFP4 Expert Weights
+   - Source: RadixArk/Qwen4-35B-A3B-NVFP4 (Apache License 2.0)
+   - Modification by SAKPUNG: All 40 layers x 256 routed MoE expert tensors
+     (gate/up w13 and down w2) were extracted and repacked into the contiguous
+     NVFP4 E2M1 + FP8_E4M3 block-scale + FP32 scale-2 container layout inside
+     qwen4-35b-a3b-nvfp4.sakp.
+
+3. Non-MoE Q8_32 Trunk & PLE8 Container Base
+   - Source: YASAKANI Qwen4-35B-A3B max32-v2 (Apache License 2.0)
+   - Retained components: Non-MoE Q8_32 trunk tensors (GDN, QSA, shared expert,
+     embeddings, LM head, norms, BF16 overrides) and base qwen4.ple8 table.
+   - Modifications by SAKPUNG:
+     * Replaced 100% of routed LNORD MoE tensors with pure NVFP4 routed MoE
+       tensors from RadixArk/Qwen4-35B-A3B-NVFP4.
+     * Added symmetric 4-bit PLE4-S32 quantization (qwen4.ple4) for 32 GB RAM hosts.
+     * Packed native Qwen4 MTP weights (qwen4-mtp-native.sakp).
+     * Generated 40x256 routed expert priority profiles
+       (sakpung-qwen4-40x256.prof, sakpung-qwen4-mtp-usage.prof) and optional
+       CJK suppression mask (cjk-ban-mask.bin).
+
+4. DFlash-2 Speculative Drafters
+   - Architecture base: RadixArk/Qwen4-35B-A3B-Dflash2 (Apache License 2.0)
+   - Modifications by SAKPUNG: On-policy NVFP4 target distillation and Q8
+     packing producing dflash2-nvfp4-general.sakp and Korean-specialized
+     dflash2-nvfp4-ko.sakp.

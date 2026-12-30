@@ -1,0 +1,4 @@
+tokenizers>=0.20
+jsonschema>=4.20
+referencing>=0.35
+huggingface_hub>=0.27
