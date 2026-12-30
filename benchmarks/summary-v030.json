@@ -152,32 +152,30 @@
   },
   "final_binary_stamp": {
     "rtx_5090_400w_sm120a": {
-      "worker_sha256": "b96c1fb4b461520ae8d50ec3d010f79b67ebd6e454056bef091317605a227dbb",
-      "c1_mean_8_decode_tps": 1098.96,
-      "guided_16_stop": "16/16",
-      "guided_16_schema_valid": "16/16",
-      "guided_16_overlap_ms": 601.0,
-      "guided_16_window_speedup": 15.86,
-      "guided_16_e2e_speedup": 14.97,
-      "mixed_8_plus_8_schema_valid": "8/8",
-      "mixed_8_plus_8_overlap_ms": 473.0,
-      "dialogue50_checks": "9/9"
+      "worker_sha256": "11ba911dd0aac6b1d5a7818421a14a2a9860e1adb641d8882362c9b038e17f4f",
+      "embedded_defaults_no_external_config": true,
+      "c1_mean_8_decode_tps_no_config_file": 1105.97,
+      "c1_prompt_tokens_note": "measured with -73 system prompt tokens vs baseline; all 8 workload_sha256 identical; baseline 1,105.42 / prior stamp 1,098.96",
+      "json_schema_pass": "3/3",
+      "pattern_pass": "3/3",
+      "multislot_16_smoke_ok": true
     },
     "rtx_4090_300w_sm89": {
-      "worker_sha256": "3851e3f85e351dcbf15d09e37fa5637b13a719419405839086c44fdf8bb2fcb8",
-      "c1_smoke_mean_8_decode_tps": 626.46,
-      "json_schema_pass": "3/3",
-      "pattern_pass": "3/3"
+      "worker_sha256": "00b2eb09ddb7861800172888d90fe1c5193eb073661a3a285b9b7526984a836f",
+      "embedded_defaults_no_external_config": true,
+      "prior_binary_c1_smoke_mean_8_decode_tps": 626.46,
+      "new_binary_live_smoke": "pending (RTX 4090 busy during rebuild; build passed)"
     },
     "rtx_3090_sm86": {
-      "worker_sha256": "dfd8d926cbcb0fdd338681d90660eb22be37f402b0a153969b20f47c9bb79d56",
+      "worker_sha256": "4df1b7fb71bc27738cb95cc012f8610644ef6a54e968c286cdcf0953e46d9214",
+      "embedded_defaults_no_external_config": true,
       "status": "build verified (SAKPUNG_ENABLE_HW_PDL=0); live hardware benchmark pending"
     }
   },
   "release_archives_sha256": {
     "sakpung-qwen4-v0.1.0-source.zip": "7f2a1242d59f86e587ef3daea7a4ac013fca0dde7275787b2785b4af8e63142f",
-    "sakpung-qwen4-v0.3.0-win64-sm120a.zip": "60090e4b47293b76a0a34935de96e74071411f9393943f0fb80d528161f282ea",
-    "sakpung-qwen4-v0.3.0-win64-sm89.zip": "32d5bcf4621e95c0070421408657cef9d6b5cdf0ca843b29fd051d3914b93b31",
-    "sakpung-qwen4-v0.3.0-win64-sm86.zip": "ece992e612a6f0ac6ad1276714c664d7fe34602ad9e5c7e9c68c7a33672ccded"
+    "sakpung-qwen4-v0.3.0-win64-sm120a.zip": "77d927b391ba6b664e16ebc712a73a281569f60570bbce55975c3f8f33ffad42",
+    "sakpung-qwen4-v0.3.0-win64-sm89.zip": "957357fe420a15e16efd48d56240c8d59d9d6811e9722f4d03b9d1d2430c5a9f",
+    "sakpung-qwen4-v0.3.0-win64-sm86.zip": "1584c49942554d97ac71d4b60ed96a9a932d39fcfbd44e7ad9765d0cf9ad84be"
   }
 }
