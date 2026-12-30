@@ -1,0 +1,183 @@
+{
+  "release": "v0.3.0",
+  "date": "2026-12-31",
+  "model": "Qwen4-35B-A3B (NVFP4 21.18 GB + PLE8 20.48 GB host RAM + 4-bit KV + DFlash-2)",
+  "speedbench_revision": "419e5981212baacf8252f815960d87af348eba4f",
+  "host": "Ryzen 9 9950X3D2 / 128 GB RAM / Windows x64",
+  "c1": {
+    "rtx_5090_400w": {
+      "vram_used_mib": 25528,
+      "vram_total_mib": 32607,
+      "kv_256k_mib": 1440,
+      "power_limit_w": 400.0,
+      "power_avg_w": 122.9,
+      "power_peak_w": 410.8,
+      "mean_8_decode_tps": 1105.42,
+      "mean_ttft_ms": 96.4,
+      "json_schema_pass": "3/3",
+      "pattern_pass": "3/3",
+      "by_category_tok_s": {
+        "prose": 1012.99,
+        "code": 953.77,
+        "json": 1050.1,
+        "random": 694.21,
+        "literature": 816.25,
+        "pattern": 2095.75,
+        "math": 1103.09,
+        "reasoning": 1117.19
+      }
+    },
+    "rtx_4090_300w_stock_24gb": {
+      "vram_used_mib": 22472,
+      "vram_total_mib": 24564,
+      "kv_16k_mib": 90,
+      "power_limit_w": 300.0,
+      "power_avg_w": 272.1,
+      "power_peak_w": 300.9,
+      "mean_8_decode_tps": 626.29,
+      "mean_ttft_ms": 147.7,
+      "json_schema_pass": "3/3",
+      "pattern_pass": "3/3",
+      "by_category_tok_s": {
+        "prose": 504.48,
+        "code": 511.44,
+        "json": 624.65,
+        "random": 365.51,
+        "literature": 373.69,
+        "pattern": 1457.33,
+        "math": 623.84,
+        "reasoning": 549.38
+      }
+    },
+    "rtx_3090_24gb": {
+      "status": "native build verified; live hardware benchmark pending"
+    }
+  },
+  "multi_slot_rtx_5090_400w": {
+    "c8_default": {
+      "decode_tps": 1565.3,
+      "ttft_ms": 2585.5,
+      "e2e_tps": 524.9,
+      "power_avg_w": 86.6
+    },
+    "c8_tuned": {
+      "decode_tps": 1679.8,
+      "ttft_ms": 1575.6,
+      "e2e_tps": 731.6,
+      "power_avg_w": 78.3
+    },
+    "c16": {
+      "decode_tps": 2413.4,
+      "ttft_ms": 2964.1,
+      "e2e_tps": 876.5,
+      "power_avg_w": 90.3
+    },
+    "distinct_8_mixed_len": {
+      "prompt_tokens": [
+        961,
+        962,
+        963,
+        964,
+        965,
+        966,
+        971,
+        991
+      ],
+      "before_ttft_ms": 3235.6,
+      "after_ttft_ms": 1727.0,
+      "ttft_delta_pct": -46.6,
+      "before_wall_tps": 294.2,
+      "after_wall_tps": 528.4,
+      "wall_delta_pct": 79.6
+    },
+    "staggered_join_8": {
+      "joiner_ttft_before_ms": 2136.0,
+      "joiner_ttft_after_ms": 1900.9,
+      "ttft_delta_pct": -11.0,
+      "slot0_full_before_ms": 3780.6,
+      "slot0_full_after_ms": 3574.7
+    }
+  },
+  "concurrent_json_schema": {
+    "rtx_5090_400w_16_guided": {
+      "schema_valid": "16/16",
+      "window_sec": 1.528,
+      "serial_equivalent_sec": 23.236,
+      "speedup": 15.21,
+      "mixed_8_normal_8_guided": "16/16 stop"
+    },
+    "rtx_4090_300w_2_slot": {
+      "guided2_overlap_ms": 1152.0,
+      "guided2_schema_valid": "2/2",
+      "mixed_overlap_ms": 724.0,
+      "mixed_schema_valid": "1/1"
+    }
+  },
+  "korean_50_turn_rtx_5090_400w": {
+    "completed": "50/50",
+    "hash_match": "50/50",
+    "input_tokens_first": 161,
+    "input_tokens_last": 5136,
+    "t1_ttft_ms": 282.0,
+    "t50_ttft_ms": 256.0,
+    "t2_50_median_ttft_ms": 174.0,
+    "fixed_checks": "16/19",
+    "alerts": []
+  },
+  "rtx_4090_300w_long_context": {
+    "4k_run3": {
+      "tokens": 4094,
+      "ttft_ms": 457.6,
+      "prefill_tps": 8947.7,
+      "decode_tps": 316.5,
+      "power_avg_w": 217.9,
+      "power_peak_w": 230.5
+    },
+    "8k_avg3": {
+      "tokens": 8199,
+      "ttft_ms": 791.4,
+      "prefill_tps": 10360.6,
+      "decode_tps": 298.1,
+      "power_avg_w": 298.6,
+      "power_peak_w": 301.0
+    },
+    "12k_avg3": {
+      "tokens": 12285,
+      "ttft_ms": 1338.6,
+      "prefill_tps": 9178.2,
+      "decode_tps": 324.2,
+      "power_avg_w": 298.6,
+      "power_peak_w": 302.9
+    }
+  },
+  "final_binary_stamp": {
+    "rtx_5090_400w_sm120a": {
+      "worker_sha256": "b96c1fb4b461520ae8d50ec3d010f79b67ebd6e454056bef091317605a227dbb",
+      "c1_mean_8_decode_tps": 1098.96,
+      "guided_16_stop": "16/16",
+      "guided_16_schema_valid": "16/16",
+      "guided_16_overlap_ms": 601.0,
+      "guided_16_window_speedup": 15.86,
+      "guided_16_e2e_speedup": 14.97,
+      "mixed_8_plus_8_schema_valid": "8/8",
+      "mixed_8_plus_8_overlap_ms": 473.0,
+      "dialogue50_checks": "9/9"
+    },
+    "rtx_4090_300w_sm89": {
+      "worker_sha256": "3851e3f85e351dcbf15d09e37fa5637b13a719419405839086c44fdf8bb2fcb8",
+      "c1_smoke_mean_8_decode_tps": 626.46,
+      "json_schema_pass": "3/3",
+      "pattern_pass": "3/3"
+    },
+    "rtx_3090_sm86": {
+      "worker_sha256": "dfd8d926cbcb0fdd338681d90660eb22be37f402b0a153969b20f47c9bb79d56",
+      "status": "build verified (SAKPUNG_ENABLE_HW_PDL=0); live hardware benchmark pending"
+    }
+  },
+  "release_archives_sha256": {
+    "sakpung-qwen4-v0.1.0-source.zip": "7f2a1242d59f86e587ef3daea7a4ac013fca0dde7275787b2785b4af8e63142f",
+    "sakpung-qwen4-v0.3.0-win64-sm120a.zip": "60090e4b47293b76a0a34935de96e74071411f9393943f0fb80d528161f282ea",
+    "sakpung-qwen4-v0.3.0-win64-sm89.zip": "32d5bcf4621e95c0070421408657cef9d6b5cdf0ca843b29fd051d3914b93b31",
+    "sakpung-qwen4-v0.3.0-win64-sm86.zip": "ece992e612a6f0ac6ad1276714c664d7fe34602ad9e5c7e9c68c7a33672ccded"
+  }
+}
