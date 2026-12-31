@@ -1,6 +1,6 @@
 <div align="center">
 
-# SAKPUNG (삭풍) — Qwen4-35B-A3B (`v0.3.0`)
+# SAKPUNG (삭풍 朔風) — Qwen4-35B-A3B (`v0.3.0`)
 
 **Single-GPU Windows x64 CUDA Runtime for Qwen4-35B-A3B (`NVFP4 + PLE8/PLE4 + DFlash-2 / MTP`)**
 **Full VRAM (`24–32 GB`) & Low-VRAM Offload (`8–16 GB` baseline) · Power-Limited Verified (`5090 400 W` / `4090 300 W`)**
