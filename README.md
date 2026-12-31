@@ -214,7 +214,6 @@ See [`benchmarks/summary-v030.json`](benchmarks/summary-v030.json) for machine-r
 - **RTX 4090 (`sm_89`) embedded-defaults binary:** Rebuilt cleanly with zero CUDA changes; idle re-smoke on the `4090` card is queued (prior identical-kernel binary verified `626.5 tok/s`).
 - **Korean 50-turn fixed checks:** `16/19` passed (`50/50` turns completed, `alerts=[]`). Three failed fixed assertions: early mention of the internal confirmation word in turn 1, a formatting difference on the turn-13 cost figure (value correct), and one omitted boolean in a schema-less JSON response in turn 20.
 - **Structured output scope:** Schema-guided decoding applies when an explicit JSON schema is supplied via API; schema-less natural-language JSON prompts use unconstrained decoding.
-- **Different output lengths on `same-prose-c8`:** The before/after comparison had different stop lengths (`35` vs `256` tokens), so only TTFT (`-49.5%`) and per-stream sum are compared in the summary sheet.
 - **Baseline quality note:** Core `v0.1.0` measured `WikiText-2 PPL 9.9686` (`NVFP4 + PLE8`); not re-measured in `v0.3.0`.
 
 ---
