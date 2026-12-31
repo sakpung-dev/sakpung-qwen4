@@ -49,6 +49,41 @@
         "reasoning": 549.38
       }
     },
+    "rtx_5080_280w_offload_pcie_gen5_x8": {
+      "hardware": "NVIDIA GeForce RTX 5080 (16,303 MiB, 280.00 W, PCIe Gen5 x8), Ryzen 9 9950X, 128 GB DDR5-4400, Windows x64 (desktop 827 MiB idle)",
+      "benchmark_tool": "tools/bench_qwen4_http.py",
+      "settings": {
+        "mode": "Native MTP offload (plain)",
+        "max_tokens": 128,
+        "temperature": 0.0,
+        "warmup": 1,
+        "runs": 3,
+        "env": {
+          "SAKPUNG_GPU_MODE": "auto",
+          "SAKPUNG_NVFP4_HYBRID_CPU": "0",
+          "SAKPUNG_MTP_SHAPE": "tree5",
+          "SAKPUNG_MTP_TREE5_K3": "1",
+          "SAKPUNG_EXPERT_STAGE_SLOTS": "128",
+          "SAKPUNG_MTP_ASYNC_COMMIT": "1",
+          "SAKPUNG_OFFLOAD_OVERLAP": "1"
+        }
+      },
+      "vram_peak_mib": 15841,
+      "vram_total_mib": 16303,
+      "kv_16k_mib": 90,
+      "power_limit_w": 280.0,
+      "power_avg_w": 129.13,
+      "power_peak_w": 140.08,
+      "power_samples": 69,
+      "overall_4_prompt_mean_decode_tps": 84.69,
+      "by_category": {
+        "prose": { "mean_decode_tps": 88.2, "mean_ttft_ms": 766.92, "runs": [88.61, 87.06, 88.92] },
+        "code": { "mean_decode_tps": 79.52, "mean_ttft_ms": 1044.76, "runs": [78.31, 81.06, 79.2] },
+        "json_schemaless": { "mean_decode_tps": 71.43, "mean_ttft_ms": 943.26, "runs": [70.13, 72.77, 71.38], "json_valid": "0/3" },
+        "korean": { "mean_decode_tps": 99.62, "mean_ttft_ms": 830.33, "runs": [99.18, 101.39, 98.28] }
+      },
+      "prior_v010_offload_note": "Code 131.7 / MTP 183.7 / Peak 260.7 tok/s (prior v0.1.0 reference)"
+    },
     "rtx_3090_24gb": {
       "status": "native build verified; live hardware benchmark pending"
     }
@@ -139,7 +174,11 @@
       "worker_sha256": "00b2eb09ddb7861800172888d90fe1c5193eb073661a3a285b9b7526984a836f",
       "embedded_defaults_no_external_config": true,
       "prior_binary_c1_smoke_mean_8_decode_tps": 626.46,
-      "new_binary_live_smoke": "pending (RTX 4090 busy during rebuild; build passed)"
+      "public_zip_e2e_smoke_mean_8_decode_tps": 625.78,
+      "public_zip_e2e_power_avg_w": 275.28,
+      "public_zip_e2e_power_peak_w": 300.73,
+      "public_zip_e2e_json_schema_pattern": "3/3",
+      "new_binary_live_smoke": "PASS (24/24, 0 MiB clean shutdown)"
     },
     "rtx_3090_sm86": {
       "worker_sha256": "4df1b7fb71bc27738cb95cc012f8610644ef6a54e968c286cdcf0953e46d9214",
