@@ -50,10 +50,10 @@
       }
     },
     "rtx_5080_280w_offload_pcie_gen5_x8": {
-      "hardware": "NVIDIA GeForce RTX 5080 (16,303 MiB, 280.00 W, PCIe Gen5 x8), Ryzen 9 9950X, 128 GB DDR5-4400, Windows x64 (desktop 827 MiB idle)",
+      "hardware": "NVIDIA GeForce RTX 5080 (16,303 MiB, 280.00 W, PCIe Gen5 x8), Ryzen 9 9950X, 128 GB DDR5-4400, Windows x64 (desktop 848 MiB idle)",
       "benchmark_tool": "tools/bench_qwen4_http.py",
       "settings": {
-        "mode": "Native MTP offload (plain)",
+        "mode": "Native MTP offload (plain, clock + GPU-driven offload)",
         "max_tokens": 128,
         "temperature": 0.0,
         "warmup": 1,
@@ -61,6 +61,11 @@
         "env": {
           "SAKPUNG_GPU_MODE": "auto",
           "SAKPUNG_NVFP4_HYBRID_CPU": "0",
+          "SAKPUNG_EXPERT_POLICY": "clock",
+          "SAKPUNG_GPU_DRIVEN_OFFLOAD": "1",
+          "SAKPUNG_S14_COMMIT_ON_READ": "0",
+          "SAKPUNG_S14_DRAFT_CTX1K": "0",
+          "SAKPUNG_S15_HC_FUSE": "0",
           "SAKPUNG_MTP_SHAPE": "tree5",
           "SAKPUNG_MTP_TREE5_K3": "1",
           "SAKPUNG_EXPERT_STAGE_SLOTS": "128",
@@ -68,21 +73,21 @@
           "SAKPUNG_OFFLOAD_OVERLAP": "1"
         }
       },
-      "vram_peak_mib": 15841,
+      "vram_peak_mib": 15804,
       "vram_total_mib": 16303,
       "kv_16k_mib": 90,
       "power_limit_w": 280.0,
-      "power_avg_w": 129.13,
-      "power_peak_w": 140.08,
+      "power_avg_w": 140.91,
+      "power_peak_w": 157.55,
       "power_samples": 69,
-      "overall_4_prompt_mean_decode_tps": 84.69,
+      "overall_4_prompt_mean_decode_tps": 112.05,
       "by_category": {
-        "prose": { "mean_decode_tps": 88.2, "mean_ttft_ms": 766.92, "runs": [88.61, 87.06, 88.92] },
-        "code": { "mean_decode_tps": 79.52, "mean_ttft_ms": 1044.76, "runs": [78.31, 81.06, 79.2] },
-        "json_schemaless": { "mean_decode_tps": 71.43, "mean_ttft_ms": 943.26, "runs": [70.13, 72.77, 71.38], "json_valid": "0/3" },
-        "korean": { "mean_decode_tps": 99.62, "mean_ttft_ms": 830.33, "runs": [99.18, 101.39, 98.28] }
+        "prose": { "mean_decode_tps": 112.31, "mean_ttft_ms": 726.55, "runs": [118.1, 106.07, 112.77] },
+        "code": { "mean_decode_tps": 113.28, "mean_ttft_ms": 943.47, "runs": [116.13, 113.34, 110.36] },
+        "json_schemaless": { "mean_decode_tps": 100.27, "mean_ttft_ms": 775.15, "runs": [88.06, 107.61, 105.15], "json_valid": "0/3" },
+        "korean": { "mean_decode_tps": 122.35, "mean_ttft_ms": 719.44, "runs": [115.66, 129.79, 121.6] }
       },
-      "prior_v010_offload_note": "Code 131.7 / MTP 183.7 / Peak 260.7 tok/s (prior v0.1.0 reference)"
+      "prior_v010_offload_note": "Code 131.7 / MTP 183.7 / Peak 260.7 tok/s (prior v0.1.0 reference on same machine)"
     },
     "rtx_3090_24gb": {
       "status": "native build verified; live hardware benchmark pending"
