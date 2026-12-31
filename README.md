@@ -22,7 +22,7 @@
 
 - **RTX 5090 (`32 GB`, `400 W`):** `C=1` 8종 평균 **`1,105.4 tok/s`** (내장 기본값 최종 바이너리 **`1,106.0 tok/s`**, `JSON 1,050.1`, 스키마 `3/3`, 첫 토큰 `96.4 ms`), `C=8` **`1,679.8 tok/s`**, `C=16` **`2,413.4 tok/s`**, `16`명 동시 JSON **`15.86×` (`16/16`, `601 ms` 겹침)**.
 - **RTX 4090 (순정 `24 GB`, `300 W`):** 48 GB 개조 없이 `C=1` 8종 평균 **`626.3 tok/s`** (공개 내장 기본값 `sm89.zip` E2E 재스모크 **`625.8 tok/s`**, `JSON 3/3` / `pattern 3/3`, 평균 `275.3 W`), `8K` 프리필 **`791.4 ms` (`10,360.6 tok/s`)**, `12K` 프리필 **`1,338.6 ms` (`324.2 tok/s` 디코드)**, 2슬롯 동시 JSON `1,152 ms` 겹침 검증.
-- **RTX 5080 (`16 GB`, `280 W`, `v0.3.0` 오프로딩 실측):** **`PCIe Gen5 x8`** 실사용 데스크톱 환경에서 **`Native MTP` (`qwen4-mtp-native.sakp`)** 4종 평균 **`84.7 tok/s`** (**한국어 `99.6` · 피크 `101.4`**, 산문 `88.2`, 코드 `79.5`, 무스키마 JSON `71.4 tok/s`, 평균 **`129.1 W`** / 피크 `140.1 W`, `15,841 / 16,303 MiB`). *(초기 기본값 `52.6 tok/s`에서 오프로드 튜닝으로 **`+60.9%`** 개선; 이전 `v0.1.0` 오프로드 실측은 코드 `131.7` / `MTP 183.7` / 피크 `260.7 tok/s`.)*
+- **RTX 5080 (`16 GB`, `280 W`, `v0.3.0` 오프로딩 실측):** **`PCIe Gen5 x8`** 실사용 데스크톱 환경에서 **`Native MTP` (`clock + GPU-driven offload`)** 4종 평균 **`112.1 tok/s`** (**한국어 `122.4` · 피크 `129.8`**, 산문 `112.3`, 코드 `113.3`, 무스키마 JSON `100.3 tok/s`, 평균 **`140.9 W`** / 피크 `157.6 W`, `15,804 / 16,303 MiB`). *(초기 `52.6 tok/s`에서 환경변수 튜닝만으로 **`+112.9%` / `2.13×`** 향상; 이전 `v0.1.0` 오프로드 실측은 코드 `131.7` / `MTP 183.7` / 피크 `260.7 tok/s`.)*
 - **RTX 3090 (`24 GB`, `sm_86`) & `8–12 GB` 지원 범위:** `3090`은 네이티브 빌드 통과 완료(실기 미측정, 제보 환영). **`v0.1.0` 오프로드 실측 기준** `12 GB` **`RTX 4070` 급** (**`126–134 tok/s`**) · `8 GB` **`RTX 3060 Ti / 4060`** (**`98 tok/s`**, `128K` 검증)을 지원합니다.
 - **한국어 연속 50턴 (`5090 400 W`):** **`50/50` 완주**, 요청/응답 해시 **`50/50` 일치**, `2~50턴` 첫 토큰 중앙값 **`174.0 ms`**, 고정 채점 `16/19`(한계 3건 투명 공개).
 - **원샷 설치 & 속도체크기:** 아래 `hf download`로 꼭 필요한 파일만 받고 `start_*.ps1` 실행 뒤 `python .\tools\bench_qwen4_http.py`로 본인 카드 속도를 바로 잴 수 있습니다.
@@ -50,7 +50,7 @@ Each NVIDIA generation uses a dedicated compiled binary (`sm120a` / `sm89` / `sm
 | **`32 GB`** | **RTX 5090** | `sm120a` | Full VRAM (`0%` offload) · `ple8` + `drafter-a5.sakp` | **`v0.3.0` Verified** (`400 W`) | **`1,105.4 tok/s`** (`1,106.0` embedded-defaults) · `C=16 2,413.4` |
 | **`24 GB`** | **RTX 4090** (stock) | `sm89` | Full VRAM (`0%` offload) · `ple8` (or `ple4`) + `drafter-a5.sakp` | **`v0.3.0` Verified** (`300 W`) | **`626.3 tok/s`** (public `sm89.zip` E2E **`625.8`**) · `2`-slot JSON |
 | **`24 GB`** | **RTX 3090** | `sm86` | Full VRAM (`0%` offload) · `ple8` (or `ple4`) + `drafter-a5.sakp` | **`v0.3.0` Build Verified** | Live benchmark pending |
-| **`16 GB`** | **RTX 5080** · 5070 Ti · 4080 · 4070 Ti Super | `sm120a` / `sm89` | Expert offload · **`qwen4-mtp-native.sakp`** + `sakpung-qwen4-40x256.prof` | **`v0.3.0` Verified** (`280 W`, `Gen5 x8`) | **`84.7 tok/s`** 4-prompt mean (**KO `99.6`** · peak `101.4`) · prior `v0.1.0`: Code `131.7` / `MTP 183.7` / Peak `260.7` |
+| **`16 GB`** | **RTX 5080** · 5070 Ti · 4080 · 4070 Ti Super | `sm120a` / `sm89` | Expert offload · **`qwen4-mtp-native.sakp`** + `sakpung-qwen4-40x256.prof` | **`v0.3.0` Verified** (`280 W`, `Gen5 x8`) | **`112.1 tok/s`** 4-prompt mean (**KO `122.4`** · peak `129.8`) · prior `v0.1.0`: Code `131.7` / `MTP 183.7` / Peak `260.7` |
 | **`12 GB`** | **RTX 5070** · 4070 · 3080 12G · 3060 12G | `sm120a` / `sm89` / `sm86` | Expert offload · `qwen4-mtp-native.sakp` + `sakpung-qwen4-40x256.prof` | `v0.1.0` Measured (`v0.3.0` pending) | **`126 – 134 tok/s`** (`RTX 4070` class) |
 | **`8 GB`** | **RTX 4060** · 3060 Ti | `sm89` / `sm86` | Expert offload · `qwen4-mtp-native.sakp` + `sakpung-qwen4-40x256.prof` | `v0.1.0` Measured (`v0.3.0` pending) | **`98 tok/s`** short · `128K` ctx verified (large host RAM) |
 
@@ -121,9 +121,14 @@ powershell -ExecutionPolicy Bypass -File .\start_4090.ps1 -ModelDir .\models -Dr
 # RTX 3090 24 GB (build verified, live benchmark pending)
 powershell -ExecutionPolicy Bypass -File .\start_3090.ps1 -ModelDir .\models -Drafter .\models\drafter-a5.sakp
 
-# RTX 5080 / 16 GB offload — recommended Native MTP preset (PCIe Gen5 x8 tested: 84.7 tok/s 4-prompt mean, KO 99.6)
+# RTX 5080 / 16 GB offload — recommended Native MTP preset (PCIe Gen5 x8 tested: 112.1 tok/s 4-prompt mean, KO 122.4, peak 129.8)
 $env:SAKPUNG_GPU_MODE = "auto"
 $env:SAKPUNG_NVFP4_HYBRID_CPU = "0"
+$env:SAKPUNG_EXPERT_POLICY = "clock"
+$env:SAKPUNG_GPU_DRIVEN_OFFLOAD = "1"
+$env:SAKPUNG_S14_COMMIT_ON_READ = "0"
+$env:SAKPUNG_S14_DRAFT_CTX1K = "0"
+$env:SAKPUNG_S15_HC_FUSE = "0"
 $env:SAKPUNG_MTP_SHAPE = "tree5"
 $env:SAKPUNG_MTP_TREE5_K3 = "1"
 $env:SAKPUNG_EXPERT_STAGE_SLOTS = "128"
@@ -181,16 +186,16 @@ Conditions: `C=1`, target input `1,024` / max output `128`, `temperature=0`, `se
 |---|---|---:|---:|---:|---:|---:|---|
 | **RTX 5090** (Blackwell) | `32 GB` | `400 W` | **`1,105.4 tok/s`** | **`1,050.1`** (`3/3`) | **`2,095.8`** (`3/3`) | `122.9 / 410.8 W` (`C=1`) | Measured |
 | **RTX 4090** (Ada) | `24 GB` stock | `300 W` | **`626.3 tok/s`** *(ZIP E2E `625.8`)* | **`624.7`** (`3/3`) | **`1,457.3`** (`3/3`) | `272.1 / 300.9 W` (`C=1`) | Measured |
-| **RTX 5080** (Blackwell) | `16 GB` | `280 W` | **`84.7 tok/s`** *(4-prompt, MTP)* | `71.4` *(schema-less)* | — | `129.1 / 140.1 W` (`C=1`) | `v0.3.0` offload (`Gen5 x8`) |
+| **RTX 5080** (Blackwell) | `16 GB` | `280 W` | **`112.1 tok/s`** *(4-prompt, MTP)* | `100.3` *(schema-less)* | — | `140.9 / 157.6 W` (`C=1`) | `v0.3.0` offload (`Gen5 x8`) |
 | **RTX 3090** (Ampere) | `24 GB` stock | — | Build verified | — | — | — | Community benchmarks welcome |
 
-`RTX 5080` (`16 GB`, `280 W`, `PCIe Gen5 x8`, `Native MTP` offload, `bench_qwen4_http.py`, `warmup=1`, `runs=3`, `max_tokens=128`, `temperature=0`, desktop apps resident `827 MiB` idle, `15,841 / 16,303 MiB` peak VRAM):
+`RTX 5080` (`16 GB`, `280 W`, `PCIe Gen5 x8`, `Native MTP` + `clock` + `GPU-driven offload`, `bench_qwen4_http.py`, `warmup=1`, `runs=3`, `max_tokens=128`, `temperature=0`, desktop apps resident `848 MiB` idle, `15,804 / 16,303 MiB` peak VRAM):
 
 | Category (`tok/s`) | Prose | Code | JSON (schema-less) | Korean | 4-Prompt Mean |
 |---|---:|---:|---:|---:|---:|
-| **RTX 5080 (`280 W`, `Gen5 x8`)** | **`88.2`** (`766.9 ms` TTFT) | **`79.5`** (`1,044.8 ms`) | **`71.4`** (`943.3 ms`) | **`99.6`** (`830.3 ms`, peak `101.4`) | **`84.7 tok/s`** |
+| **RTX 5080 (`280 W`, `Gen5 x8`)** | **`112.3`** (`726.6 ms` TTFT) | **`113.3`** (`943.5 ms`) | **`100.3`** (`775.2 ms`) | **`122.4`** (`719.4 ms`, peak `129.8`) | **`112.1 tok/s`** |
 
-*Note on `RTX 5080` tuning progression (`v0.3.0`, same machine): default `DFlash-2` (`52.6 tok/s`, missing lexicon path) → `DFlash-2` + `mix-train80.bin` (`84.4 tok/s`, inflated by schema-less `0`-digit loop on JSON; `65.0` excl. JSON) → `Native MTP` default (`71.9 tok/s`) → `HYBRID_CPU=0` (`81.9 tok/s`) → `tree5 + k3=1` (`82.3 tok/s`) → `stage_slots=128 + async_commit + offload_overlap` (**`84.7 tok/s`**, **`+60.9%`** vs initial).*
+*Note on `RTX 5080` tuning progression (`v0.3.0`, same machine, zero code rebuild): default `DFlash-2` (`52.6 tok/s`, missing lexicon path) → `DFlash-2` + `mix-train80.bin` (`84.4 tok/s`, inflated by schema-less `0`-digit loop on JSON; `65.0` excl. JSON) → `Native MTP` default (`71.9 tok/s`) → `HYBRID_CPU=0` (`81.9 tok/s`) → `tree5 + k3 + stage128 + async_commit + overlap` (`84.7 tok/s`) → **`clock + GPU_DRIVEN_OFFLOAD=1` + offload guards OFF** (**`112.1 tok/s`**, **`+112.9%`** vs initial).*
 
 | Category (`tok/s`) | Prose | Code | JSON | Random | Literature | Pattern | Math | Reasoning |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -229,7 +234,7 @@ See [`benchmarks/summary-v030.json`](benchmarks/summary-v030.json) for machine-r
 ## Honest Limitations
 
 - **RTX 3090 (`sm_86`):** Clean native build verified only; no in-house hardware benchmark yet. Community reports via `tools/bench_qwen4_http.py` are welcome.
-- **`16 GB` VRAM offload (`RTX 5080`):** Measured on a real Windows desktop GPU in a **`PCIe Gen5 x8`** slot (`width.current=8`, `max=16`; `827 MiB` desktop idle overhead), so `PCIe Gen5 x16` hosts have 2× expert-transfer bandwidth headroom. On `16 GB` offload, **`Native MTP`** (`--parallel-mode plain`) is recommended over `DFlash-2` (which exhibited unconstrained `0`-digit repetition on the schema-less JSON prompt; schema-guided `response_format` passed).
+- **`16 GB` VRAM offload (`RTX 5080`):** Measured on a real Windows desktop GPU (`PCIe Gen5 x8`, `848 MiB` desktop idle overhead) using `bench_qwen4_http.py` (`128` output tokens, `temp=0`, `n=3`). On `16 GB` offload, **`Native MTP`** (`--parallel-mode plain` with `clock + GPU-driven offload`) is recommended over `DFlash-2` (`88.7 tok/s` mean with `0`-digit repetition on schema-less JSON; `69.6 tok/s` excl. JSON). Prior `v0.1.0` benchmarks (`Code 131.7 / MTP 183.7 / Peak 260.7`) used longer `256–1024` token structured/coding prompts on the same machine; further `16 GB` headroom remains (VRAM reserve cap relaxation and async hybrid CPU transfer are planned for future releases).
 - **`8–12 GB` VRAM offload (`RTX 4070 / 4060 / 3060 Ti`):** Listed figures come from prior **`v0.1.0`** measurements (`MTP` + offload). Dedicated `v0.3.0` low-VRAM re-verification is planned as follow-up work.
 - **RTX 4090 (`sm_89`) public archive E2E:** Verified directly from the published `sakpung-qwen4-v0.3.0-win64-sm89.zip` (`625.8 tok/s`, `24/24`, JSON/schema/pattern `3/3`, `275.3 / 300.7 W` at `300 W` limit).
 - **Korean 50-turn fixed checks:** `16/19` passed (`50/50` turns completed, `alerts=[]`). Three failed fixed assertions: early mention of the internal confirmation word in turn 1, a formatting difference on the turn-13 cost figure (value correct), and one omitted boolean in a schema-less JSON response in turn 20.
