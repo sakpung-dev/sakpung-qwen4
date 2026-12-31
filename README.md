@@ -1,22 +1,59 @@
-# SAKPUNG (삭풍) — Qwen4-35B-A3B (NVFP4 + PLE8)
+<div align="center">
 
-High-throughput Windows x64 CUDA inference runtime for **Qwen4-35B-A3B** (`NVFP4 + PLE8 + DFlash-2`).
-All benchmarks below were measured under **power-limited setups** — **RTX 5090 at `400 W`** (stock `575 W`) and **RTX 4090 (stock 24 GB, unmodded) at `300 W`** (stock `450 W`) — with all `10,240` routed experts resident in GPU VRAM (`0%` expert offload).
+# SAKPUNG (삭풍) — Qwen4-35B-A3B (`v0.3.0`)
 
-![SAKPUNG Qwen4-35B-A3B Main Benchmark Card](media/SAKPUNG-Qwen4-RTX.png)
+**Single-GPU Windows x64 CUDA Runtime for Qwen4-35B-A3B (`NVFP4 + PLE8/PLE4 + DFlash-2 / MTP`)**
+**Full VRAM (`24–32 GB`) & Low-VRAM Offload (`8–16 GB` baseline) · Power-Limited Verified (`5090 400 W` / `4090 300 W`)**
 
-> **Release model (Core Open-Source + Prebuilt Runtime Archives):** The clean-room **`v0.1.0` core engine source** (`sakpung-qwen4-v0.1.0-source.zip`, Apache-2.0) is openly available. The latest **`v0.3.0` Windows x64 archives** (`sm120a` / `sm89` / `sm86`) bundle optimized runtime binaries with tuned defaults embedded (no external tuning JSON required); full source publication will follow community feedback. Model weights and benchmark source files are not included — see `MODEL-SHA256SUMS.txt` and `THIRD_PARTY_NOTICES.md`.
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-38bdf8?style=flat-square)](LICENSE)
+[![Release: v0.3.0](https://img.shields.io/badge/Release-v0.3.0-34d399?style=flat-square)](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.3.0)
+[![Hugging Face](https://img.shields.io/badge/Weights-Hugging%20Face-fbbf24?style=flat-square)](https://huggingface.co/sakpung/Qwen4-35B-A3B-NVFP4)
+[![Website](https://img.shields.io/badge/Web-sakpung.com-a78bfa?style=flat-square)](https://sakpung.com)
+
+</div>
 
 ---
 
-## Highlights
+![SAKPUNG Qwen4-35B-A3B Main Benchmark Card](media/SAKPUNG-Qwen4-RTX.png)
 
-- **Stock 24 GB RTX 4090, no 48 GB mod needed:** Model body (`NVFP4`, `21.18 GB`) stays 100% in VRAM while `PLE8` (`20.48 GB`) resides in host RAM, delivering **`626.3 tok/s`** (`8`-category mean) at **`300 W`**.
-- **RTX 5090 (`32 GB`, `400 W`):** **`1,105.4 tok/s`** `C=1` baseline (`1,106.0 tok/s` verified on the embedded-defaults `v0.3.0` binary without any external config file; `JSON 1,050.1 tok/s`, schema `3/3`, pattern `3/3`, first token `96.4 ms`).
-- **Multi-slot scaling (`RTX 5090`, `400 W`):** **`C=8` `1,679.8 tok/s`** (`78.3 W` avg) · **`C=16` `2,413.4 tok/s`** (`90.3 W` avg). Heterogeneous 8-way mixed lengths cut TTFT by **`-46.6%`** (`3,235.6 → 1,727.0 ms`, wall **`+79.6%`**).
-- **Concurrent JSON Schema:** `RTX 5090` `16` concurrent guided requests pass **`16/16`**, `601 ms` true overlap (**`15.86×`** window / **`14.97×`** E2E vs serial). `RTX 4090` stock `24 GB` runs **`2`-slot true concurrent JSON** (`1,152 ms` overlap, `2/2` valid; mixed `724 ms` overlap).
-- **Korean 50-turn conversation regression (`RTX 5090`, `400 W`):** **`50/50`** completed, **`50/50`** request/response hash match, `161 → 5,136` input tokens, `T2..50` median TTFT **`174.0 ms`**, `0` corruption hits (`16/19` fixed assertions).
-- **Long-context prefill (`RTX 4090`, `300 W`):** `8K` in **`791.4 ms`** (**`10,360.6 tok/s`**), `12K` in **`1,338.6 ms`** (**`9,178.2 tok/s`**, decode **`324.2 tok/s`**).
+> **Release model (Core Open-Source + Staged Prebuilt Binaries):** The clean-room **`v0.1.0` core engine source** (`sakpung-qwen4-v0.1.0-source.zip`, Apache-2.0) is openly available. The **`v0.3.0` Windows x64 archives** (`sm120a` / `sm89` / `sm86`) bundle optimized binaries with tuned defaults embedded (no external config JSON required); full source publication will follow community feedback. Model weights and benchmark source files are not included — see `MODEL-SHA256SUMS.txt` and `THIRD_PARTY_NOTICES.md`.
+
+## 한국어 요약 (Korean Summary)
+
+- **RTX 5090 (`32 GB`, `400 W`):** `C=1` 8종 평균 **`1,105.4 tok/s`** (내장 기본값 최종 바이너리 **`1,106.0 tok/s`**, `JSON 1,050.1`, 스키마 `3/3`, 첫 토큰 `96.4 ms`), `C=8` **`1,679.8 tok/s`**, `C=16` **`2,413.4 tok/s`**, `16`명 동시 JSON **`15.86×` (`16/16`, `601 ms` 겹침)**.
+- **RTX 4090 (순정 `24 GB`, `300 W`):** 48 GB 개조 없이 `C=1` 8종 평균 **`626.3 tok/s`** (이전 스모크 **`626.5 tok/s`**, `JSON 624.7`, `3/3`), `8K` 프리필 **`791.4 ms` (`10,360.6 tok/s`)**, `12K` 프리필 **`1,338.6 ms` (`324.2 tok/s` 디코드)**, 2슬롯 동시 JSON `1,152 ms` 겹침 검증. *(내장 기본값 `sm89` 재빌드본은 4090 유휴 시 재스모크 예정.)*
+- **RTX 3090 (`24 GB`, `sm_86`) & `8–16 GB` 지원 범위:** `3090`은 네이티브 빌드 통과 완료(실기 미측정, 제보 환영). `16 GB` (`RTX 5080`) · `12 GB` (`RTX 4070` 급) · `8 GB` (`RTX 3060 Ti / 4060`)도 `v0.1.0` 오프로드 경로(`MTP` + 핫 익스퍼트 프로파일 + `qwen4.ple4`) 실측 기록이 있으며, `v0.3.0` 저VRAM 재검증은 후속 과제로 분리 표기합니다.
+- **한국어 연속 50턴 (`5090 400 W`):** **`50/50` 완주**, 요청/응답 해시 **`50/50` 일치**, `2~50턴` 첫 토큰 중앙값 **`174.0 ms`**, 고정 채점 `16/19`(한계 3건 투명 공개).
+- **원샷 설치 & 속도체크기:** 아래 `hf download`로 꼭 필요한 파일만 받고 `start_*.ps1` 실행 뒤 `python .\tools\bench_qwen4_http.py`로 본인 카드 속도를 바로 잴 수 있습니다.
+
+---
+
+## GPU Architecture Matrix (`50 / 40 / 30` Series Differentiation)
+
+Each NVIDIA generation uses a dedicated compiled binary (`sm120a` / `sm89` / `sm86`) tailored to that hardware's instruction set and memory hierarchy:
+
+| Generation & Archive | Target GPUs | Architecture-Specific Runtime Path | Power / Host Notes |
+|---|---|---|---|
+| **RTX 50 Series (`sm_120a`)**<br>`win64-sm120a.zip` | **RTX 5090 (`32 GB`)**, 5080 (`16 GB`), 5070 Ti (`16 GB`), 5070 (`12 GB`) | Native **FP4 Tensor Core** execution path, **TMA** async bulk copies, hardware **PDL** kernel launch overlap, dense MX fast-path | `RTX 5090` verified at **`400 W`** (`0%` offload, `256K` 4-bit KV in `1,440 MiB`) |
+| **RTX 40 Series (`sm_89`)**<br>`win64-sm89.zip` | **RTX 4090 (`24 GB` stock)**, 4080 (`16 GB`), 4070 Ti Super (`16 GB`), 4070 Ti / 4070 (`12 GB`), 4060 (`8 GB`) | **Ada FP8 / register-level decode** + compatible 4-bit Tensor Core math path, host-mapped `PLE8` zero-copy lookup for unmodded `24 GB` | `RTX 4090` stock `24 GB` verified at **`300 W`** (`0%` expert offload, no `48 GB` mod) |
+| **RTX 30 Series (`sm_86`)**<br>`win64-sm86.zip` | **RTX 3090 (`24 GB`)**, 3080 Ti / 3080 (`12 GB`), 3060 (`12 GB`), 3060 Ti (`8 GB`) | **Ampere-compatible software FP8→FP16**, `dp4a` & `cp.async` pipelines, L2 cache eviction hints, **hardware PDL disabled** (`SAKPUNG_ENABLE_HW_PDL=0`) | Native build verified (`0` errors); direct hardware benchmark pending |
+
+---
+
+## Full VRAM Tier Lineup (`8 GB → 32 GB`)
+
+> **`v0.3.0` vs `v0.1.0` Transparency:** `32 GB` (`RTX 5090`) and `24 GB` (`RTX 4090`) are verified on **`v0.3.0`**. `8–16 GB` entries show prior **`v0.1.0` offload measurements** from the original Hugging Face model card (re-testing under `v0.3.0` is queued; community reports via `tools/bench_qwen4_http.py` are welcome).
+
+| VRAM | Representative GPUs | Archive | Mode & Extra HF Files | Status | Measured Decode (`c=1`) |
+|---:|---|---|---|---|---|
+| **`32 GB`** | **RTX 5090** | `sm120a` | Full VRAM (`0%` offload) · `ple8` + `drafter-a5.sakp` | **`v0.3.0` Verified** (`400 W`) | **`1,105.4 tok/s`** (`1,106.0` embedded-defaults) · `C=16 2,413.4` |
+| **`24 GB`** | **RTX 4090** (stock) | `sm89` | Full VRAM (`0%` offload) · `ple8` (or `ple4`) + `drafter-a5.sakp` | **`v0.3.0` Verified** (`300 W`)* | **`626.3 tok/s`** (prior pkg smoke **`626.5`**) · `2`-slot JSON |
+| **`24 GB`** | **RTX 3090** | `sm86` | Full VRAM (`0%` offload) · `ple8` (or `ple4`) + `drafter-a5.sakp` | **`v0.3.0` Build Verified** | Live benchmark pending |
+| **`16 GB`** | **RTX 5080** · 5070 Ti · 4080 · 4070 Ti Super | `sm120a` / `sm89` | Expert offload · add `qwen4-mtp-native.sakp` + `sakpung-qwen4-40x256.prof` | `v0.1.0` Measured (`v0.3.0` pending) | Code `131.7` (`MTP 183.7`) · Chat `105.7` · Peak `260.7 tok/s` |
+| **`12 GB`** | **RTX 5070** · 4070 · 3080 12G · 3060 12G | `sm120a` / `sm89` / `sm86` | Expert offload · `qwen4-mtp-native.sakp` + `sakpung-qwen4-40x256.prof` | `v0.1.0` Measured (`v0.3.0` pending) | **`126 – 134 tok/s`** (`RTX 4070` class) |
+| **`8 GB`** | **RTX 4060** · 3060 Ti | `sm89` / `sm86` | Expert offload · `qwen4-mtp-native.sakp` + `sakpung-qwen4-40x256.prof` | `v0.1.0` Measured (`v0.3.0` pending) | **`98 tok/s`** short · `128K` ctx verified (large host RAM) |
+
+*\*Embedded-defaults `sm89` rebuild compiled cleanly with zero CUDA changes; idle re-smoke on the `4090` card is pending.*
 
 ---
 
@@ -25,9 +62,8 @@ All benchmarks below were measured under **power-limited setups** — **RTX 5090
 | Component | Requirement |
 |---|---|
 | OS | Windows 10/11 x64 |
-| GPU | **RTX 5090** (`32 GB`, `sm120a`, verified) · **RTX 4090** (`24 GB` stock, `sm89`, verified) · **RTX 3090** (`24 GB`, `sm86`, build verified / live benchmark pending) |
-| System RAM | **`32 GB` minimum**, **`64 GB+` recommended** (`PLE8` `20.48 GB` stays in host RAM) |
-| Disk | `~45 GB` free for the 5 required model files |
+| System RAM | **`32 GB` minimum** (use `qwen4.ple4`), **`64 GB+` recommended** (`qwen4.ple8` `20.48 GB` stays in host RAM) |
+| Disk | `~45 GB` free for `PLE8` preset (`~36 GB` for `PLE4` preset) |
 | Runtime | Python `3.10+`, NVIDIA driver for CUDA `12.8`, CUDA `12.8` runtime DLLs (including cuBLAS) on `PATH` |
 
 ---
@@ -36,29 +72,36 @@ All benchmarks below were measured under **power-limited setups** — **RTX 5090
 
 ### 1. Download the matching release archive
 
-From [Releases (`v0.3.0`)](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.3.0), download one archive for your GPU and extract it (each `v0.3.0` ZIP includes the binary, HTTP server, Python bridges, `mix-train80.bin` `327,680 B` token-ID lexicon table with no plain-text payload, one-click PowerShell launcher, and internal `SHA256SUMS.txt`):
+From [Releases (`v0.3.0`)](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.3.0), download one archive for your GPU and extract it (each `v0.3.0` ZIP includes the binary with embedded defaults, HTTP server, Python bridges, `mix-train80.bin` `327,680 B` token-ID lexicon table with no plain-text payload, one-click PowerShell launcher, and internal `SHA256SUMS.txt`):
 
-| Archive | Size | SHA-256 | Target & Status |
+| Archive | Size | SHA-256 | Target |
 |---|---:|---|---|
 | `sakpung-qwen4-v0.1.0-source.zip` | `2,415,311 B` | `7f2a1242d59f86e587ef3daea7a4ac013fca0dde7275787b2785b4af8e63142f` | Apache-2.0 clean-room core source |
-| `sakpung-qwen4-v0.3.0-win64-sm120a.zip` | `20,238,632 B` | `77d927b391ba6b664e16ebc712a73a281569f60570bbce55975c3f8f33ffad42` | **RTX 5090 (`32 GB`)** — verified (embedded defaults, no config file) |
-| `sakpung-qwen4-v0.3.0-win64-sm89.zip` | `21,815,867 B` | `957357fe420a15e16efd48d56240c8d59d9d6811e9722f4d03b9d1d2430c5a9f` | **RTX 4090 stock (`24 GB`)** — `626.5 tok/s` verified on prior binary; embedded-defaults rebuild verified at compile time (re-smoke pending while GPU idle) |
-| `sakpung-qwen4-v0.3.0-win64-sm86.zip` | `22,338,807 B` | `1584c49942554d97ac71d4b60ed96a9a932d39fcfbd44e7ad9765d0cf9ad84be` | **RTX 3090 (`24 GB`)** — native build verified (`SAKPUNG_ENABLE_HW_PDL=0`), live benchmark pending |
+| `sakpung-qwen4-v0.3.0-win64-sm120a.zip` | `20,238,632 B` | `77d927b391ba6b664e16ebc712a73a281569f60570bbce55975c3f8f33ffad42` | **RTX 50 Series** (`sm_120a`) — verified |
+| `sakpung-qwen4-v0.3.0-win64-sm89.zip` | `21,815,867 B` | `957357fe420a15e16efd48d56240c8d59d9d6811e9722f4d03b9d1d2430c5a9f` | **RTX 40 Series** (`sm_89`) — verified / re-smoke pending |
+| `sakpung-qwen4-v0.3.0-win64-sm86.zip` | `22,338,807 B` | `1584c49942554d97ac71d4b60ed96a9a932d39fcfbd44e7ad9765d0cf9ad84be` | **RTX 30 Series** (`sm_86`) — build verified, live pending |
 
-### 2. Install Python dependencies & download ONLY the 5 required model files
+### 2. Install Python dependencies & download ONLY the required files
 
-Do **not** download the whole Hugging Face repo (it also contains legacy drafters and `qwen4.ple4`). Download only the 5 files below:
+Do **not** download the entire Hugging Face repo. Pick the preset matching your host RAM and VRAM:
 
 ```powershell
 python -m pip install -r requirements.txt
 python -m pip install -U huggingface_hub
 
+# Preset A — RTX 5090 / 4090 / 3090 (64 GB+ host RAM, max speed & quality):
 hf download sakpung/Qwen4-35B-A3B-NVFP4 `
-  qwen4-35b-a3b-nvfp4.sakp `
-  qwen4.ple8 `
-  tokenizer.json `
-  cjk-ban-mask.bin `
-  drafter-a5.sakp `
+  qwen4-35b-a3b-nvfp4.sakp qwen4.ple8 tokenizer.json cjk-ban-mask.bin drafter-a5.sakp `
+  --local-dir .\models
+
+# Preset B — 32 GB host RAM (swap qwen4.ple8 -> qwen4.ple4, 10.73 GiB):
+hf download sakpung/Qwen4-35B-A3B-NVFP4 `
+  qwen4-35b-a3b-nvfp4.sakp qwen4.ple4 tokenizer.json cjk-ban-mask.bin drafter-a5.sakp `
+  --local-dir .\models
+
+# Optional add-on for 8–16 GB VRAM offload (MTP + expert priority profile):
+hf download sakpung/Qwen4-35B-A3B-NVFP4 `
+  qwen4-mtp-native.sakp sakpung-qwen4-40x256.prof `
   --local-dir .\models
 ```
 
@@ -82,20 +125,24 @@ powershell -ExecutionPolicy Bypass -File .\start_3090.ps1 -ModelDir .\models -Dr
 
 Optional launcher flags: `-Port 8080 -Gpu 0 -Python python`.
 
-### 4. Verify the server (smoke test)
+### 4. Verify & Benchmark Your GPU
 
 ```powershell
+# Quick smoke check
 curl.exe -s http://127.0.0.1:8080/v1/chat/completions `
   -H "Content-Type: application/json" `
   -d '{"model":"qwen4","messages":[{"role":"user","content":"Reply with OK."}],"max_tokens":16,"temperature":0}'
+
+# Zero-dependency c=1 benchmark (TTFT, decode tok/s, JSON check, saves JSON report)
+python .\tools\bench_qwen4_http.py --url http://127.0.0.1:8080 --max-tokens 128 --out bench_qwen4_result.json
 ```
 
-Point any OpenAI-compatible client or web UI (Open WebUI, SillyTavern, Cursor, Cline, Python `openai` SDK) to base URL **`http://127.0.0.1:8080/v1`** (no API key required).
+Point any OpenAI-compatible client or web UI (Open WebUI, Cherry Studio, SillyTavern, Cursor, Cline, Python `openai` SDK) to base URL **`http://127.0.0.1:8080/v1`** (no API key required).
 
 ### Troubleshooting
 
 - **`cublas64_12.dll` not found:** Install CUDA `12.8` runtime and ensure `C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.8\bin` is on `PATH`.
-- **Host RAM pressure / slow startup:** `qwen4.ple8` (`20.48 GB`) stays in host RAM; close heavy apps on `32 GB` hosts or use `64 GB+` RAM.
+- **Host RAM pressure on `32 GB` PCs:** Use `qwen4.ple4` (`10.73 GiB`) instead of `qwen4.ple8` (`19.07 GiB`).
 - **Port `8080` already in use:** Pass `-Port 18080` to the launcher script.
 
 ---
@@ -130,14 +177,14 @@ Conditions: `C=1`, target input `1,024` / max output `128`, `temperature=0`, `se
 | **RTX 5090 (`400 W`)** | `1,013.0` | `953.8` | `1,050.1` | `694.2` | `816.3` | `2,095.8` | `1,103.1` | `1,117.2` |
 | **RTX 4090 (`300 W`)** | `504.5` | `511.4` | `624.7` | `365.5` | `373.7` | `1,457.3` | `623.8` | `549.4` |
 
-See [`benchmarks/summary-v030.json`](benchmarks/summary-v030.json) for machine-readable numbers (including multi-slot, concurrent JSON, embedded-defaults binary verification, and 4090 `4K`/`8K`/`12K` results).
+See [`benchmarks/summary-v030.json`](benchmarks/summary-v030.json) for machine-readable numbers.
 
 ---
 
 ## Quantization & Memory Layout
 
-- **Model weights (`NVFP4`, `21.18 GB`):** All `10,240` routed experts resident in GPU VRAM (`0%` expert offload).
-- **Per-layer embedding (`PLE8`, `20.48 GB`):** Stored in host RAM (`128 GB` test host), enabling unmodded `24 GB` GPUs to fit the model without sacrificing VRAM.
+- **Model weights (`NVFP4`, `21.18 GB`):** All `10,240` routed experts resident in GPU VRAM on `24–32 GB` GPUs (`0%` expert offload); hot-expert offloading via `sakpung-qwen4-40x256.prof` on `8–16 GB` GPUs.
+- **Per-layer embedding (`PLE8` `20.48 GB` / `PLE4` `10.73 GiB`):** Stored in host RAM so unmodded `24 GB` GPUs fit the model cleanly without VRAM mods.
 - **KV cache (`4-bit`):** Compact footprint — `256K` KV uses **`1,440 MiB`** on RTX 5090 (`25,528 / 32,607 MiB` total); `16K` KV uses **`90 MiB`** on RTX 4090 (`22,472 / 24,564 MiB` total).
 
 ---
@@ -146,12 +193,13 @@ See [`benchmarks/summary-v030.json`](benchmarks/summary-v030.json) for machine-r
 
 ```text
 .
-├── README.md                  # Setup, benchmarks, and Korean summary
-├── MODEL-SHA256SUMS.txt       # Checksums for Hugging Face weights & drafter-a5.sakp
-├── requirements.txt           # Python runtime dependencies (tokenizers, jsonschema, referencing)
-├── benchmarks/summary-v030.json
-├── media/SAKPUNG-Qwen4-*.png  # 4 Retina benchmark summary cards
-├── LICENSE                    # Apache-2.0
+├── README.md                    # Setup, 50/40/30 matrix, benchmarks, Korean summary
+├── MODEL-SHA256SUMS.txt         # Checksums for Hugging Face weights & drafter-a5.sakp
+├── requirements.txt             # Python runtime dependencies (tokenizers, jsonschema, referencing)
+├── tools/bench_qwen4_http.py    # Zero-dependency c=1 HTTP SSE benchmark helper
+├── benchmarks/summary-v030.json # Machine-readable benchmark summary
+├── media/SAKPUNG-Qwen4-*.png    # 4 Retina benchmark summary cards
+├── LICENSE                      # Apache-2.0
 ├── NOTICE
 └── THIRD_PARTY_NOTICES.md
 ```
@@ -160,9 +208,10 @@ See [`benchmarks/summary-v030.json`](benchmarks/summary-v030.json) for machine-r
 
 ## Honest Limitations
 
-- **RTX 3090 (`sm_86`):** Clean native build verified only; no in-house hardware benchmark yet. Community reports are welcome.
-- **RTX 4090 (`sm_89`) embedded-defaults binary:** Rebuilt cleanly with zero CUDA changes; re-smoke on the `4090` card is queued until the card is idle (the prior identical-kernel binary verified `626.5 tok/s`).
-- **Korean 50-turn fixed checks:** `16/19` passed (`50/50` turns completed, `alerts=[]`). Three failed fixed assertions: early mention of the internal confirmation word in turn 1, a formatting difference on the turn-13 cost figure (value correct), and one omitted boolean in a schema-less JSON response in turn 20. Final 50-turn summary passed.
+- **RTX 3090 (`sm_86`):** Clean native build verified only; no in-house hardware benchmark yet. Community reports via `tools/bench_qwen4_http.py` are welcome.
+- **`8–16 GB` VRAM offload (`RTX 5080 / 4070 / 4060 / 3060 Ti`):** Listed figures come from prior **`v0.1.0`** measurements (`MTP` + offload). Dedicated `v0.3.0` low-VRAM `c=1` DMA re-verification is planned as follow-up work.
+- **RTX 4090 (`sm_89`) embedded-defaults binary:** Rebuilt cleanly with zero CUDA changes; idle re-smoke on the `4090` card is queued (prior identical-kernel binary verified `626.5 tok/s`).
+- **Korean 50-turn fixed checks:** `16/19` passed (`50/50` turns completed, `alerts=[]`). Three failed fixed assertions: early mention of the internal confirmation word in turn 1, a formatting difference on the turn-13 cost figure (value correct), and one omitted boolean in a schema-less JSON response in turn 20.
 - **Structured output scope:** Schema-guided decoding applies when an explicit JSON schema is supplied via API; schema-less natural-language JSON prompts use unconstrained decoding.
 - **Different output lengths on `same-prose-c8`:** The before/after comparison had different stop lengths (`35` vs `256` tokens), so only TTFT (`-49.5%`) and per-stream sum are compared in the summary sheet.
 - **Baseline quality note:** Core `v0.1.0` measured `WikiText-2 PPL 9.9686` (`NVFP4 + PLE8`); not re-measured in `v0.3.0`.
@@ -172,15 +221,3 @@ See [`benchmarks/summary-v030.json`](benchmarks/summary-v030.json) for machine-r
 ## License & Source Scope
 
 Released under [`LICENSE`](LICENSE) (Apache-2.0). The `v0.1.0` clean-room core engine source is distributed in `sakpung-qwen4-v0.1.0-source.zip`; newer `v0.3.0` binaries are distributed as Windows x64 archives while we gather community feedback before deciding on full source publication. Third-party model weights, tokenizers, and benchmark datasets remain governed by their respective upstream licenses; see [`NOTICE`](NOTICE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
-
----
-
-## 한국어 요약
-
-**SAKPUNG(삭풍)** 은 **Qwen4-35B-A3B (`NVFP4 + PLE8 + DFlash-2`)** 를 단일 소비자 GPU에서 **저전력 제한(`RTX 5090 400 W` / `RTX 4090 순정 24 GB 300 W`)** 조건으로 구동하는 Windows x64 CUDA 추론 런타임입니다. **최적 기본값이 바이너리 안에 내장되어 별도 설정 파일 없이 바로 기동**됩니다.
-
-- **RTX 5090 (`32 GB`, `400 W`):** `C=1` 8종 평균 **`1,105.4 tok/s`** (기본값 내장 최종 바이너리 **`1,106.0 tok/s`**, `JSON 1,050.1 tok/s`, 스키마 `3/3`, 첫 토큰 `96.4 ms`), `C=8` **`1,679.8 tok/s`**, `C=16` **`2,413.4 tok/s`**, `16`명 동시 JSON **`15.86×` (`16/16` 통과, `601 ms` 겹침)**.
-- **RTX 4090 (순정 `24 GB`, `300 W`):** 48 GB 개조 없이 `C=1` 8종 평균 **`626.3 tok/s`** (이전 패키지 스모크 **`626.5 tok/s`**, `JSON 624.7 tok/s`), `8K` 프리필 **`791.4 ms` (`10,360.6 tok/s`)**, `12K` 프리필 **`1,338.6 ms` (`324.2 tok/s` 디코드)**, 2슬롯 동시 JSON `1,152 ms` 겹침 검증. *(내장 기본값 재빌드본은 4090 유휴 시 재스모크 예정.)*
-- **RTX 3090 (`24 GB`):** 네이티브 빌드 통과 완료(`SAKPUNG_ENABLE_HW_PDL=0`, 실기 미측정, 제보 환영).
-- **한국어 연속 50턴 (`5090 400 W`):** **`50/50` 완주**, 요청/응답 해시 **`50/50` 일치**, `2~50턴` 첫 토큰 중앙값 **`174.0 ms`**, 고정 채점 `16/19`(한계 3건 투명 공개).
-- **AI 원샷 설치:** 위 `hf download` 명령으로 꼭 필요한 **5개 파일만** 받고 `.\start_5090.ps1` / `.\start_4090.ps1` / `.\start_3090.ps1` 실행 후 `http://127.0.0.1:8080/v1`에 연결하면 바로 동작합니다. (`RAM 32 GB+`, `64 GB+` 권장, CUDA `12.8` 필요.)
