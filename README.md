@@ -14,6 +14,12 @@
 
 ---
 
+> **[RTX 5080 preview · v0.4.0-preview.1](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.4.0-preview.1)** · [Setup and limitations / 설치 및 한계](RTX5080-PREVIEW.md)
+>
+> This optional Windows build uses PLE4, the A5 DFlash-2 drafter and one 8K slot. Add `--recovery` to allow a single retry for exact loops during reasoning. Recovery is off by default. The weights and stable v0.3.0 downloads are unchanged.
+>
+> **RTX 5080 시험판**은 추론 중 같은 토큰 구간이 길게 반복될 때 남은 생성 한도 안에서 한 번 더 시도합니다. 기본값은 꺼짐이며, 아래 벤치마크는 기존 배포판 기준입니다.
+
 ![SAKPUNG Qwen4-35B-A3B Main Benchmark Card](media/SAKPUNG-Qwen4-RTX.png)
 
 > **Release model (Core Open-Source + Staged Prebuilt Binaries):** The clean-room **`v0.1.0` core engine source** (`sakpung-qwen4-v0.1.0-source.zip`, Apache-2.0) is openly available. The **`v0.3.0` Windows x64 archives** (`sm120a` / `sm89` / `sm86`) bundle optimized binaries with tuned defaults embedded (no external config JSON required); full source publication will follow community feedback. Model weights and benchmark source files are not included — see `MODEL-SHA256SUMS.txt` and `THIRD_PARTY_NOTICES.md`.
