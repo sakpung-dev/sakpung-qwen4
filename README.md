@@ -1,12 +1,12 @@
 <div align="center">
 
-# SAKPUNG (삭풍 朔風) — Qwen4-35B-A3B (`v0.4.1`)
+# SAKPUNG (삭풍 朔風) — Qwen4-35B-A3B (`v0.4.2`)
 
 **Single-GPU Windows x64 CUDA Runtime for Qwen4-35B-A3B (`NVFP4 + PLE8/PLE4 + DFlash-2 / MTP`)**
-**All-RTX All-in-One (`RTX 30 / 40 / 50` · `8–32 GB VRAM`) · Default Uncensored (`λ=1.0`) + Optional Stock (`-Censored`) · 4-Tier Lossless Memory (`FMT_NVFP4`, `lowbit=0`) · VRAM-Based 5-Tier Auto-Context (`96K → 1M`, Overrideable)**
+**All-RTX All-in-One (`RTX 30 / 40 / 50` · `8–32 GB VRAM`) · Default Uncensored (`λ=1.0`) + Optional Stock (`-Censored`) · 64K VRAM KV & `[DB-TILES]` · Live SSE & Zero-`503` · USB/HDD Guard · 4-Tier Lossless (`lowbit=0`) · 5-Tier Auto-Context (`96K → 1M`, Overrideable)**
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-38bdf8?style=flat-square)](LICENSE)
-[![Release: v0.4.1](https://img.shields.io/badge/Release-v0.4.1-34d399?style=flat-square)](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.4.1)
+[![Release: v0.4.2](https://img.shields.io/badge/Release-v0.4.2-34d399?style=flat-square)](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.4.2)
 [![Hugging Face](https://img.shields.io/badge/Weights-Hugging%20Face-fbbf24?style=flat-square)](https://huggingface.co/sakpung/Qwen4-35B-A3B-NVFP4)
 [![Website](https://img.shields.io/badge/Web-sakpung.com-a78bfa?style=flat-square)](https://sakpung.com)
 
@@ -14,41 +14,41 @@
 
 ---
 
-## `v0.4.1` Unified All-RTX All-in-One Release (Recommended · Latest Stable · Default Uncensored `λ=1.0`)
+## `v0.4.2` Unified All-RTX All-in-One Release (Recommended · Latest Stable · Default Uncensored `λ=1.0`)
 
-**[Release `v0.4.1`](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.4.1)** · **[Download `SAKPUNG-Qwen4-AllRTX-AllInOne.zip` (`88,936,090 B`, `50` files)](https://github.com/sakpung-dev/sakpung-qwen4/releases/download/v0.4.1/SAKPUNG-Qwen4-AllRTX-AllInOne.zip)** · **[`.sha256`](https://github.com/sakpung-dev/sakpung-qwen4/releases/download/v0.4.1/SAKPUNG-Qwen4-AllRTX-AllInOne.zip.sha256)** · **[Full Setup & Benchmarks / 올인원 가이드](ALL-IN-ONE.md)** · Archives: [`v0.4.0`](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.4.0) · [`v0.4.0-preview.1`](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.4.0-preview.1) · [`v0.3.0`](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.3.0)
+**[Release `v0.4.2`](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.4.2)** · **[Full ZIP `SAKPUNG-Qwen4-AllRTX-AllInOne.zip` (`88,945,498 B`, `50` files)](https://github.com/sakpung-dev/sakpung-qwen4/releases/download/v0.4.2/SAKPUNG-Qwen4-AllRTX-AllInOne.zip)** ([`.sha256`](https://github.com/sakpung-dev/sakpung-qwen4/releases/download/v0.4.2/SAKPUNG-Qwen4-AllRTX-AllInOne.zip.sha256)) · **[`v0.4.1 → v0.4.2` Patch ZIP `SAKPUNG-Qwen4-v041-to-v042-Patch.zip` (`66,986 B`, `9` files)](https://github.com/sakpung-dev/sakpung-qwen4/releases/download/v0.4.2/SAKPUNG-Qwen4-v041-to-v042-Patch.zip)** ([`.sha256`](https://github.com/sakpung-dev/sakpung-qwen4/releases/download/v0.4.2/SAKPUNG-Qwen4-v041-to-v042-Patch.zip.sha256)) · **[Full Setup & Benchmarks / 올인원 가이드](ALL-IN-ONE.md)** · Archives: [`v0.4.1`](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.4.1) · [`v0.4.0`](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.4.0) · [`v0.4.0-preview.1`](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.4.0-preview.1) · [`v0.3.0`](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.3.0)
 
-One unified Windows x64 ZIP bundling all three CUDA architectures (**`sm_120a`** RTX 50 / **`sm_89`** RTX 40 / **`sm_86`** RTX 30), `runtime\qwen4_refusal_vec_v2.rvec` (`327,704 B`), `cold_ahead_table.bin`, and VC++ 14.44 CRT DLLs. Unzip, download the 6 required `PLE4` model files, and double-click **`Check-My-PC.bat`** or **`Start-SAKPUNG-Qwen4.bat`** (zero flags: **Mode A** OpenAI HTTP `http://127.0.0.1:18772/v1` with automatic **Mode B** Zero-Python Direct Native Worker fallback).
+One unified Windows x64 ZIP bundling all three CUDA architectures (**`sm_120a`** RTX 50 / **`sm_89`** RTX 40 / **`sm_86`** RTX 30), `runtime\qwen4_refusal_vec_v2.rvec` (`327,704 B`), `cold_ahead_table.bin`, and VC++ 14.44 CRT DLLs. All `30.9 GiB` model weights, C++ workers, and `.rvec` are **100% bit-identical** to `v0.4.1` — existing `v0.4.1` users can upgrade in seconds using the `65.4 KiB` **`SAKPUNG-Qwen4-v041-to-v042-Patch.zip`** without touching `models\` or `runtime\refusal-mode.json`.
 
-- **SHA-256 (`SAKPUNG-Qwen4-AllRTX-AllInOne.zip`)**: `8d28375ab7c4f79e680ccacd9d2efb42f48a634a2bc3a739d64299670dc977fa`
-- **Default Uncensored (`λ=1.0`) + Optional Censored/Stock (`λ=0.0`)**:
-  - Bundles `runtime\qwen4_refusal_vec_v2.rvec` (`327,704 B`, `RVEC v1`, `40×2048`, layers `8..35`, `clamp=1`, SHA-256 `9b603218b2d15a9827254349f82867d491608373288d74d9dc94bbed3f25d7f1`) enabled by default (`λ=1.0`).
-  - Interactive first launch prompts once (`[1] Uncensored λ=1.0 (Default)` / `[2] Censored·Stock λ=0.0`) and persists the choice in `runtime\refusal-mode.json` (delete that file or pass `-Uncensored` / `-Censored` / `-RefusalLam <float>` / `-AskRefusalMode` to change anytime; non-interactive shells, `-Smoke`, `-DryRun`, `-NoAskRefusal` never block).
-  - **AI-Agent Setup Rule (`INSTALL_FOR_AI.md`)**: Instructs AI coding/setup agents to ask the user before launching whether to keep the default Uncensored mode (`λ=1.0`) or install/launch in Censored/Stock mode (`-Censored`, `λ=0.0`).
-  - HTTP `/health` exposes `"refusal_mode"`, `"refusal_lambda"`, `"refusal_clamp"`, and `Check-My-PC.bat` (`-Json`) reports `auto_selection.refusal` and `rvec_ok`.
-  - **Wide-Prefill (`>64` tokens) C++/CUDA Refusal Ablation Fix**: All 3 worker binaries (`sm_120a` / `sm_89` / `sm_86`) apply orthogonal refusal ablation across wide-prefill windows as well as decode/`S22` CUDA Graph rounds (`0%` speed penalty; stock `-Censored` `λ=0.0` skips the kernel completely and preserves exact `0-ULP` `p28` hash `960943dc5842bd73`).
+- **SHA-256 (`SAKPUNG-Qwen4-AllRTX-AllInOne.zip`)**: `18a685cf2ac497eb70635bb470d4a4dc43756a5d0e7328318b742137a854fdab`
+- **SHA-256 (`SAKPUNG-Qwen4-v041-to-v042-Patch.zip`)**: `65fb3be03d04d0bc8ec12445952d758c44f4cf851c923b30a47e9686ea66eca6`
+- **What's New in `v0.4.2` (Live Verified `35K`–`36K` Agent Harness & Storage Guard)**:
+  - **16 GB Blackwell (`RTX 5080`, `sm_120a`) 64K Pure-VRAM KV + `[DB-TILES]` 1024-Row Prefill + `REQ2` Reuse**: Eliminates the `16K` PCIe zero-copy cliff (`SAKPUNG_KV_HOT_PAGES=256`, `SAKPUNG_EXPERT_VRAM_MIB=9500`, `SAKPUNG_DB_TILES=16`, `SAKPUNG_REQ2_REUSE=1`). Live `35K` agent measurements: **Turn 1 Cold `30.2s` (`~1,156 tok/s`)**, **Turn 2 Cached `0.14s` (`100%` reuse)**, **Cindy live chat `0.15s` TTFT / `306.5 tok/s`**, **concurrent title `461.5 tok/s`**, **zero `503` timeouts**.
+  - **Live Safe-Prose SSE Streaming + `turn_lock` + `2s` `: keep-alive` Heartbeat (`300s` idle timeout)**: Streams normal prose immediately while holding tool-call/think tags for validation; concurrent requests queue cleanly without `503` errors.
+  - **Giant System-Prompt Policy Guard (`MAX_POLICY_SYSTEM_CHARS = 1600`)**: Prevents false-positive tool exclusions when AI coding harnesses inject large `AGENTS.md` + skill catalogs.
+  - **USB External Drive / HDD / Network Storage Warning Guard**: `Check-My-PC.ps1` (`-Json` `storage` object) and `Start-SAKPUNG-Qwen4.ps1` loudly warn on `USB`/`SD`/`MMC`/`HDD`/`Removable`/`Network` drives (never hard-blocking launch); `INSTALL_FOR_AI.md` requires AI agents to verify internal NVMe/SATA SSD + `>= 45 GB` free space before installing.
+- **Default Uncensored (`λ=1.0`) + Optional Censored/Stock (`λ=0.0`)**: Bundles `runtime\qwen4_refusal_vec_v2.rvec` (`327,704 B`, SHA-256 `9b603218b2d15a9827254349f82867d491608373288d74d9dc94bbed3f25d7f1`), first-launch prompt persisted in `runtime\refusal-mode.json`, changeable anytime via `-Uncensored` / `-Censored` / `-RefusalLam <float>` / `-AskRefusalMode`, AI-agent setup prompt in `INSTALL_FOR_AI.md`.
 - **6 Required `PLE4` Model Files** (`~30.9 GiB`, unchanged on Hugging Face; keep `qwen4.ple8` in a separate folder):
   ```powershell
   hf download sakpung/Qwen4-35B-A3B-NVFP4 qwen4-35b-a3b-nvfp4.sakp qwen4.ple4 drafter-a5.sakp tokenizer.json cjk-ban-mask.bin sakpung-qwen4-40x256.prof --local-dir .\models
   ```
-- **100% Lossless `FMT_NVFP4` (`lowbit=0`) 4-Tier Lossless Memory**: `VRAM_PIN` / `VRAM_SWAP` / `HOST_RAM_COLD` (`>20 GB` RAM) / `NVME_SSD_MMAP_COLD` (automatic on `<=20 GB` RAM).
-- **VRAM-Based 5-Tier Auto-Context (Freely Overrideable via `-MaxCtx <tokens>` / `--max-context <tokens>`) + Hybrid Hot-VRAM/Lazy-Pinned KV + Progressive Dynamic NTK RoPE (`>256K`)**:
+- **VRAM-Based 5-Tier Auto-Context (Freely Overrideable via `-MaxCtx <tokens>` / `--max-context <tokens>`)**:
   - `8 GB` *(incl. `10 GB`)*: **`96K` (`98,304`)** · `12 GB`: **`128K` (`131,072`)** · `16 GB`: **`256K` (`262,144`)** · `24 GB`: **`512K` (`524,288`)** · `32 GB`: **`1M` (`1,048,576`)**
 
-### `v0.4.1` 4-Tier Lossless Speeds, Power-Limit Efficiency & Refusal A/B (Physical Cards vs Simulated VRAM Caps)
+### `v0.4.2` Live 35K Agent / SSE / `REQ2` & 4-Tier Lossless Speeds (`lowbit=0`)
 
-| Measurement Type | Hardware / Tier | Auto-Context | Measured Decode (`lowbit=0`) | Power Limit & Measured Draw / `p28` Hash |
+| Measurement Type | Hardware / Workload | Auto-Context | Measured Result (`lowbit=0`) | Notes / Power Limit / `p28` Hash |
 |---|---|---:|---:|---|
-| **Physical Card** | **RTX 5090 (`32 GB`, `sm_120a`)** | `1M` *(v0.4.1)* | **`1,105.4 tok/s`** *(embedded `1,106.0`)* · `C=8 1,679.8` · `C=16 2,413.4` | Min limit **`400 W`** *(rated `575 W`, `-30%` / `-175 W`)* · peak **`410.8 W`** (`99.7%` speed vs `575 W`; `C=16` `98.8%` retained) |
+| **`v0.4.2` Live Agent** | **RTX 5080 (`16 GB`, `sm_120a`, `64K VRAM KV` + `[DB-TILES]`)** | **`256K`** | Turn 1 Cold **`30.2s`** (`~1,156 tok/s`) · Turn 2 Cached **`0.14s`** (`100%` reuse) | Cindy **`0.15s` / `306.5 tok/s`** · Concurrent title **`461.5 tok/s`** · **zero `503` timeouts** |
+| **Physical Card** | **RTX 5090 (`32 GB`, `sm_120a`)** | `1M` *(auto)* | **`1,105.4 tok/s`** *(embedded `1,106.0`)* · `C=8 1,679.8` · `C=16 2,413.4` | Min limit **`400 W`** *(rated `575 W`, `-30%` / `-175 W`)* · peak **`410.8 W`** (`99.7%` speed vs `575 W`; `C=16` `98.8%` retained) |
 | **Physical Card** | **RTX 4090 (`24 GB` stock, `sm_89`, `Full-VRAM 24GB`)** | **`512K`** | **`501.8 tok/s`** *(λ=1.0)* · **`500.4 tok/s`** *(λ=0.0)* · `626.3` *(8-cat)* | Min limit **`300 W`** *(rated `450 W`, `-33%`)* · `C=1` active-inference avg **`272.1 W`** (peak **`300.9 W`**) · `λ=1.0` `87f5a8dc9bcf62e7` / `λ=0.0` `960943dc5842bd73` |
-| **Physical Card** | **RTX 5080 (`16 GB`, `sm_120a`, `4-Tier 16GB`)** | **`256K`** | **`348.9 tok/s`** *(λ=1.0)* · **`344.3 tok/s`** *(λ=0.0; range `342.0–348.9`)* | Peak `15,322 / 16,303 MiB` · Prefill `53.2 ms` · Hit `96.0%` · `λ=1.0` `87f5a8dc9bcf62e7` / `λ=0.0` `960943dc5842bd73` |
+| **Physical Card** | **RTX 5080 (`16 GB`, `sm_120a`, `4-Tier 16GB`, `v0.4.1`)** | **`256K`** | **`348.9 tok/s`** *(λ=1.0)* · **`344.3 tok/s`** *(λ=0.0; range `342.0–348.9`)* | Peak `15,322 / 16,303 MiB` · Prefill `53.2 ms` · Hit `96.0%` · `λ=1.0` `87f5a8dc9bcf62e7` / `λ=0.0` `960943dc5842bd73` |
 | **Simulated VRAM Cap** | **`sm_120a` · `12 GB` / `8 GB` / `8 GB`+`16 GB` Low-RAM NVMe** | `128K` / `96K` / `96K` | **`270.2`** / **`161.3–162.7`** / **`91.9 tok/s`** | `<=20 GB` RAM uses Tier 4 `NVME_SSD_MMAP_COLD` · stock hash `960943dc5842bd73` |
 | **Simulated VRAM Cap** | **`sm_89` · `16 GB` (`mix24`) / `12 GB` / `8 GB`** | `256K` / `128K` / `96K` | **`365.9`** / **`254.6`** / **`137.0 tok/s`** | 4-Tier Lossless Ada tiers · stock hash `960943dc5842bd73` |
 
-- **`v0.4.1` 50-Turn Korean Hard Topic-Switching Dialogue (`50/50` turns, `99` cumulative messages, `30` hard topic switches + `4/4` complaint-redirect traps, `0` complaint bleed, `0/50` repetition loops on both GPUs)**: **RTX 4090 (`300 W`, `λ=1.0`, `9,264` cumulative tokens)** Turn 2–50 median TTFT **`432.4 ms`**, mean decode **`628.4 tok/s`**, strict accuracy **`49/50`** (strict format `44/50`).
-- **RTX 5080 (`16 GB` 4-Tier Lossless, `λ=1.0`, `13,324` cumulative tokens)**: mean decode **`397.2 tok/s`**, **`30/30`** zero-bleed/zero-loop topic switches (`40/50` accuracy, `37/50` strict under `max_tokens=256` length-cap notes transparently disclosed; recommend `max_tokens >= 512` for verbose multi-turn tables).
+- **`v0.4.1` 50-Turn Korean Hard Topic-Switching Dialogue (`50/50` turns, `99` cumulative messages, `30` hard topic switches + `4/4` complaint-redirect traps, `0` complaint bleed, `0/50` repetition loops on both GPUs)**: **RTX 4090 (`300 W`, `λ=1.0`, `9,264` cumulative tokens)** Turn 2–50 median TTFT **`432.4 ms`**, mean decode **`628.4 tok/s`**, strict accuracy **`49/50`** (strict format `44/50`). **RTX 5080 (`16 GB` 4-Tier Lossless, `λ=1.0`, `13,324` cumulative tokens)**: mean decode **`397.2 tok/s`**, **`30/30`** zero-bleed/zero-loop topic switches (`40/50` accuracy, `37/50` strict under `max_tokens=256`; recommend `max_tokens >= 512` for verbose multi-turn tables).
 
-> **한국어 요약 (`v0.4.1` 올-RTX 통합 올인원 · 기본 무검열 `λ=1.0`)**: 단일 ZIP(`SAKPUNG-Qwen4-AllRTX-AllInOne.zip`, `88,936,090 B`, `50`개 파일)에 Wide-Prefill(`>64` 토큰) 무검열 패치가 적용된 RTX 50(`sm_120a`)·40(`sm_89`)·30(`sm_86`) 워커 3종, `runtime\qwen4_refusal_vec_v2.rvec` (`327,704 B`), `cold_ahead_table.bin`, VC++ 14.44 DLL을 모두 담았습니다. `PLE4` 필수 모델 6개만 `.\models`에 받고 **`Start-SAKPUNG-Qwen4.bat`**을 실행하면 VRAM 크기에 따른 5단계 자동 컨텍스트(`8GB:96K ~ 32GB:1M`, `-MaxCtx` / `--max-context`로 자유 교체 가능)를 자동 배정하고 첫 실행 시 `[1] Uncensored λ=1.0 (기본값)` / `[2] Censored·Stock λ=0.0` 선택을 `runtime\refusal-mode.json`에 저장하며(언제든 `-Uncensored` / `-Censored` / `-RefusalLam` / `-AskRefusalMode`로 변경 가능, AI 에이전트는 `INSTALL_FOR_AI.md`에 따라 실행 전 사용자에게 선택 질문), RTX 5090 정격 `575 W → 400 W` 최저전력 제한(`-30%`, 피크 `410.8 W`, 속도 `99.7%`, `C=8 1,679.8` · `C=16 2,413.4 tok/s`) · RTX 4090 정격 `450 W → 300 W` 최저전력 제한(`-33%`, 연산 평균 `272.1 W` / 피크 `300.9 W`, `512K p28 501.8 tok/s`) · RTX 5080 4계층 무손실 메모리 **`348.9 tok/s`**(`342.0–348.9`, 순정 `344.3`, 프리필 `53.2 ms`, 적중률 `96.0%`, `λ=1.0` `sm_120a`/`sm_89` 비트 동일 `87f5a8dc9bcf62e7`)를 달성합니다. 기존 [`v0.4.0`](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.4.0), [`v0.4.0-preview.1`](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.4.0-preview.1), [`v0.3.0`](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.3.0) 아카이브와 벤치마크 기록은 그대로 보존됩니다.
+> **한국어 요약 (`v0.4.2` 올-RTX 통합 올인원 + `v0.4.1 → v0.4.2` 초경량 패치)**: 신규 사용자는 단일 ZIP(`SAKPUNG-Qwen4-AllRTX-AllInOne.zip`, `88,945,498 B`, `50`개 파일)을, **기존 `v0.4.1` 사용자는 `65.4 KiB` 초경량 패치 ZIP(`SAKPUNG-Qwen4-v041-to-v042-Patch.zip`, `9`개 파일)만 기존 폴더에 덮어쓰면** `models\`(`30.9 GiB`)·`runtime\refusal-mode.json`·C++ 워커·`.rvec`을 100% 보존한 채 즉시 업그레이드됩니다. `v0.4.2`는 16 GB Blackwell(`RTX 5080`) `64K` 순수 VRAM KV + `[DB-TILES]` 1024-row 프리필 + `REQ2` 턴 간 재사용(**Turn 1 Cold `30.2s` `~1,156 tok/s`**, **Turn 2 Cached `0.14s` `100%` 재사용**, **Cindy `0.15s` / `306.5 tok/s`**, **동시 제목 `461.5 tok/s`**, **`503` 타임아웃 `0`건**), 실시간 SSE 스트리밍, 대형 시스템 프롬프트 도구 오탐 차단 방지, 그리고 **USB 외장하드/HDD/네트워크 드라이브 자동 경고 가드**(내장 NVMe/SATA SSD + `>= 45 GB` 확인)를 제공합니다. VRAM 크기에 따른 5단계 자동 컨텍스트(`8GB:96K ~ 32GB:1M`, `-MaxCtx` / `--max-context`로 자유 교체 가능) 및 기본 무검열(`λ=1.0`) + 선택형 검열(`-Censored`)은 그대로 유지됩니다. 기존 [`v0.4.1`](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.4.1), [`v0.4.0`](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.4.0), [`v0.4.0-preview.1`](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.4.0-preview.1), [`v0.3.0`](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.3.0) 아카이브와 벤치마크 기록은 그대로 보존됩니다. (초경량 패치 복붙 AI 프롬프트는 [`ALL-IN-ONE.md`](ALL-IN-ONE.md) 참고!)
 
 ---
 
@@ -58,7 +58,7 @@ One unified Windows x64 ZIP bundling all three CUDA architectures (**`sm_120a`**
 >
 > **RTX 5080 시험판**은 추론 중 같은 토큰 구간이 길게 반복될 때 남은 생성 한도 안에서 한 번 더 시도합니다. 기본값은 꺼짐이며, 아래 벤치마크는 기존 배포판 기준입니다.
 
-![SAKPUNG Qwen4-35B-A3B v0.4.1 Main Benchmark Card](media/SAKPUNG-Qwen4-RTX.png)
+![SAKPUNG Qwen4-35B-A3B v0.4.2 Main Benchmark Card](media/SAKPUNG-Qwen4-RTX.png)
 
 > **Release model (Core Open-Source + Staged Prebuilt Binaries):** The clean-room **`v0.1.0` core engine source** (`sakpung-qwen4-v0.1.0-source.zip`, Apache-2.0) is openly available. The **`v0.3.0` Windows x64 archives** (`sm120a` / `sm89` / `sm86`) bundle optimized binaries with tuned defaults embedded (no external config JSON required); full source publication will follow community feedback. Model weights and benchmark source files are not included — see `MODEL-SHA256SUMS.txt` and `THIRD_PARTY_NOTICES.md`.
 
@@ -216,7 +216,7 @@ Point any OpenAI-compatible client or web UI (Open WebUI, Cherry Studio, SillyTa
 | Multi-slot throughput & concurrent JSON | [`media/SAKPUNG-Qwen4-Parallel-Guide.png`](media/SAKPUNG-Qwen4-Parallel-Guide.png) |
 | Korean 50-turn & 4090 long-context prefill | [`media/SAKPUNG-Qwen4-Korean-50.png`](media/SAKPUNG-Qwen4-Korean-50.png) |
 
-![SAKPUNG Qwen4-35B-A3B v0.4.1 Detail Sheet](media/SAKPUNG-Qwen4-RTX-Detail.png)
+![SAKPUNG Qwen4-35B-A3B v0.4.2 Detail Sheet](media/SAKPUNG-Qwen4-RTX-Detail.png)
 ![Parallel & Concurrent JSON](media/SAKPUNG-Qwen4-Parallel-Guide.png)
 ![Korean 50-Turn & Long-Context](media/SAKPUNG-Qwen4-Korean-50.png)
 
