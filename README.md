@@ -1,12 +1,12 @@
 <div align="center">
 
-# SAKPUNG (삭풍 朔風) — Qwen4-35B-A3B (`v0.4.4`)
+# SAKPUNG (삭풍 朔風) — Qwen4-35B-A3B (`v0.4.5`)
 
 **Single-GPU Windows x64 CUDA Runtime for Qwen4-35B-A3B (`NVFP4 + PLE8/PLE4 + DFlash-2 / MTP`)**
-**All-RTX All-in-One (`RTX 30 / 40 / 50` · `8–32 GB VRAM`) · Auto `PLE io=direct` for VRAM 8 GB + RAM 32 GB (and 8/12 GB + ≤44 GB RAM) · Windows x64 + Linux x86_64 (`sm_86`/`sm_89`/`sm_120a`) · Default Uncensored (`λ=1.0`) + Optional Stock (`--censored`/`-Censored`) · 64K VRAM KV & `[DB-TILES]` · Live SSE & Zero-`503` · 4-Tier Lossless (`lowbit=0`) · 5-Tier Auto-Context (`96K → 1M`, Overrideable)**
+**All-RTX All-in-One (`RTX 30 / 40 / 50` · `8–32 GB VRAM`) · OOM Prevention (`8,192 MiB` Cap + Commit Margin + Auto-Shrink Retry) & Experimental `-OffloadProfile hybrid` · Verified Linux x86_64 (`RTX 4070 Ti SUPER 16GB`: `190.55` avg / `213.7` steady / `code 268.3 tok/s`) + Windows x64 · Default Uncensored (`λ=1.0`) + Optional Stock (`--censored`/`-Censored`) · 4-Tier Lossless (`lowbit=0`) · 5-Tier Auto-Context (`96K → 1M`, Overrideable)**
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-38bdf8?style=flat-square)](LICENSE)
-[![Release: v0.4.4](https://img.shields.io/badge/Release-v0.4.4-34d399?style=flat-square)](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.4.4)
+[![Release: v0.4.5](https://img.shields.io/badge/Release-v0.4.5-34d399?style=flat-square)](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.4.5)
 [![Hugging Face](https://img.shields.io/badge/Weights-Hugging%20Face-fbbf24?style=flat-square)](https://huggingface.co/sakpung/Qwen4-35B-A3B-NVFP4)
 [![Website](https://img.shields.io/badge/Web-sakpung.com-a78bfa?style=flat-square)](https://sakpung.com)
 
@@ -14,18 +14,18 @@
 
 ---
 
-## `v0.4.4` Unified All-RTX Release — Auto `PLE io=direct` for VRAM 8 GB + RAM 32 GB (Windows x64 + Linux x86_64 · Recommended · Latest Stable)
+## `v0.4.5` Unified All-RTX Release — Guaranteed OOM Prevention & Experimental `-OffloadProfile hybrid` (Windows x64 + Linux x86_64 · Recommended · Latest Stable)
 
-**[Release `v0.4.4`](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.4.4)** · **[Windows x64 `SAKPUNG-Qwen4-AllRTX-AllInOne.zip` (`88,947,458 B`)](https://github.com/sakpung-dev/sakpung-qwen4/releases/download/v0.4.4/SAKPUNG-Qwen4-AllRTX-AllInOne.zip)** ([`.sha256`](https://github.com/sakpung-dev/sakpung-qwen4/releases/download/v0.4.4/SAKPUNG-Qwen4-AllRTX-AllInOne.zip.sha256)) · **[`43 KB` Win Patch `SAKPUNG-Qwen4-v043-to-v044-Win-Patch.zip` (`v0.4.2`/`v0.4.3 → v0.4.4`)](https://github.com/sakpung-dev/sakpung-qwen4/releases/download/v0.4.4/SAKPUNG-Qwen4-v043-to-v044-Win-Patch.zip)** ([`.sha256`](https://github.com/sakpung-dev/sakpung-qwen4/releases/download/v0.4.4/SAKPUNG-Qwen4-v043-to-v044-Win-Patch.zip.sha256)) · **[Linux x64 `SAKPUNG-Qwen4-AllRTX-Linux-x64.tar.gz` (`92,173,784 B`)](https://github.com/sakpung-dev/sakpung-qwen4/releases/download/v0.4.4/SAKPUNG-Qwen4-AllRTX-Linux-x64.tar.gz)** ([`.sha256`](https://github.com/sakpung-dev/sakpung-qwen4/releases/download/v0.4.4/SAKPUNG-Qwen4-AllRTX-Linux-x64.tar.gz.sha256)) · **[Full Setup & Benchmarks / 올인원 가이드](ALL-IN-ONE.md)** · Archives: [`v0.4.3`](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.4.3) · [`v0.4.2`](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.4.2) · [`v0.4.1`](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.4.1) · [`v0.4.0`](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.4.0) · [`v0.4.0-preview.1`](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.4.0-preview.1) · [`v0.3.0`](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.3.0)
+**[Release `v0.4.5`](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.4.5)** · **[Windows x64 `SAKPUNG-Qwen4-AllRTX-AllInOne.zip` (`88,956,071 B`)](https://github.com/sakpung-dev/sakpung-qwen4/releases/download/v0.4.5/SAKPUNG-Qwen4-AllRTX-AllInOne.zip)** ([`.sha256`](https://github.com/sakpung-dev/sakpung-qwen4/releases/download/v0.4.5/SAKPUNG-Qwen4-AllRTX-AllInOne.zip.sha256)) · **[`52 KB` Win Patch `SAKPUNG-Qwen4-v044-to-v045-Win-Patch.zip` (`v0.4.3`/`v0.4.4 → v0.4.5`)](https://github.com/sakpung-dev/sakpung-qwen4/releases/download/v0.4.5/SAKPUNG-Qwen4-v044-to-v045-Win-Patch.zip)** ([`.sha256`](https://github.com/sakpung-dev/sakpung-qwen4/releases/download/v0.4.5/SAKPUNG-Qwen4-v044-to-v045-Win-Patch.zip.sha256)) · **[Linux x64 `SAKPUNG-Qwen4-AllRTX-Linux-x64.tar.gz` (`92,179,510 B`)](https://github.com/sakpung-dev/sakpung-qwen4/releases/download/v0.4.5/SAKPUNG-Qwen4-AllRTX-Linux-x64.tar.gz)** ([`.sha256`](https://github.com/sakpung-dev/sakpung-qwen4/releases/download/v0.4.5/SAKPUNG-Qwen4-AllRTX-Linux-x64.tar.gz.sha256)) · **[Full Setup & Benchmarks / 올인원 가이드](ALL-IN-ONE.md)** · Archives: [`v0.4.4`](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.4.4) · [`v0.4.3`](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.4.3) · [`v0.4.2`](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.4.2) · [`v0.4.1`](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.4.1) · [`v0.4.0`](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.4.0) · [`v0.4.0-preview.1`](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.4.0-preview.1) · [`v0.3.0`](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.3.0)
 
-`v0.4.4` optimizes the memory preset for **VRAM 8 GB + RAM 32 GB (and 8 GB / 12 GB VRAM + ≤44 GB RAM) systems** on both **Windows x64** and **Linux x86_64**. When running `8gb` or `12gb` tiers on hosts with `≤44 GB` RAM, `serve_qwen4.py` and the launchers automatically enable **`SAKPUNG_PLE_IO=direct`** (`256 MiB` cache on `>20 GB` RAM, `128 MiB` on `≤20 GB` RAM), freeing **`~10.7 GiB` RAM** and preventing `99%` RAM saturation / NVMe pagefile thrashing — while preserving `100%` existing in-RAM speed on `16 GB / 24 GB / 32 GB` VRAM and `64+ GB` RAM systems. All native C++/CUDA workers (`.exe` & Linux ELF) and all `30.9 GiB` Hugging Face model weights remain **100% bit-identical**.
+`v0.4.5` is a **zero-rebuild patch** that guarantees startup host-memory OOM prevention on **VRAM 8 GB + RAM 32 GB (and 8 GB / 12 GB + ≤36/44 GB RAM) systems** via an automatic **`8,192 MiB` Cold-Pin Cap + `12 GiB` Physical/Commit Headroom Margin + Auto-Shrink Retry (`8192 → 6144 → 4096 → 2048 MiB`)**, adds an experimental **`-OffloadProfile hybrid`** (`--offload-profile hybrid`, LFU promotion + GPU staging; default stays `doorbell`), and highlights our first verified physical **Linux `RTX 4070 Ti SUPER 16GB`** run (**`190.55 tok/s` avg / `213.7 tok/s` steady / `code 268.3 tok/s` / `117.0 ms` TTFT**). All native C++/CUDA workers (`.exe` & Linux ELF) and all `30.9 GiB` Hugging Face model weights remain **100% bit-identical**.
 
-- **SHA-256 (`SAKPUNG-Qwen4-AllRTX-AllInOne.zip`, Windows x64 Full)**: `dca5f6aecc30e468044b1dd68594b54d8d3c74278dd8ae575701d515d78677ac`
-- **SHA-256 (`SAKPUNG-Qwen4-v043-to-v044-Win-Patch.zip`, Windows `v0.4.2`/`v0.4.3 → v0.4.4` `43 KB` Patch)**: `3a200be73a1ebb46861f03d2f0b345dc00925b61f5ded7d1ef2d81b572faadd4`
-- **SHA-256 (`SAKPUNG-Qwen4-AllRTX-Linux-x64.tar.gz`, Linux x86_64 Full)**: `db909263716268695e8f8d6c0cbb6940b4a7e310a7527622b932ab6219741b18` *(x64 ELF 빌드·CPU/오프라인 검증 완료, 실물 RTX 30/40/50 리눅스 GPU 베타 피드백 환영)*
-- **Windows x64 Quick Upgrade (`v0.4.2` / `v0.4.3 → v0.4.4`, `43 KB`, keeps `models\` & `runtime\refusal-mode.json`)**:
+- **SHA-256 (`SAKPUNG-Qwen4-AllRTX-AllInOne.zip`, Windows x64 Full)**: `2ed22973dd2d9bf92b3085151db8770a0849e9672b6f26449ce7b12332bc7e7c`
+- **SHA-256 (`SAKPUNG-Qwen4-v044-to-v045-Win-Patch.zip`, Windows `v0.4.3`/`v0.4.4 → v0.4.5` `52 KB` Dual-Overlay Patch)**: `117af0b9d7d2a7d18b98eed4ab1ec1fec4db5f4ffc5bcd5882b0c65c7d23fd2f`
+- **SHA-256 (`SAKPUNG-Qwen4-AllRTX-Linux-x64.tar.gz`, Linux x86_64 Full)**: `8ba1aa97bfc2f8bf05ac7c91a3ca68d577e7b40499e2b8ccea282462c942c85b` *(Physical Linux `RTX 4070 Ti SUPER 16GB` verified: `190.55 tok/s` avg / `213.7` steady / `code 268.3 tok/s` / `117.0 ms` TTFT)*
+- **Windows x64 Quick Upgrade (`v0.4.3` or `v0.4.4 → v0.4.5`, `52 KB`, keeps `models\` & `runtime\refusal-mode.json`)**:
   ```powershell
-  Expand-Archive -LiteralPath .\SAKPUNG-Qwen4-v043-to-v044-Win-Patch.zip -DestinationPath . -Force
+  Expand-Archive -LiteralPath .\SAKPUNG-Qwen4-v044-to-v045-Win-Patch.zip -DestinationPath . -Force
   .\Check-My-PC.bat && .\Start-SAKPUNG-Qwen4.bat
   ```
 - **Linux x86_64 3-Step Quickstart (`RTX 30 / 40 / 50`)**:
@@ -36,10 +36,12 @@
   ./.venv/bin/hf download sakpung/Qwen4-35B-A3B-NVFP4 qwen4-35b-a3b-nvfp4.sakp qwen4.ple4 drafter-a5.sakp tokenizer.json cjk-ban-mask.bin sakpung-qwen4-40x256.prof --local-dir ./models
   ./start-sakpung-qwen4.sh
   ```
-- **Key Features Included (`v0.4.4` + `v0.4.3` + `v0.4.2`)**:
-  - **Auto `PLE io=direct` Preset (`v0.4.4`)**: Automatically frees `~10.7 GiB` RAM on `VRAM 8 GB + RAM 32 GB` (`8gb`/`12gb` + `≤44 GB` RAM) and `16gb` + `≤20 GB` RAM; manual control via `-PleIo auto|ram|direct` / `--ple-io auto|ram|direct`; reported in `/health` (`ple_io_policy`, `ple_cache_mib`, `ple_io_reason`).
+- **Key Features Included (`v0.4.5` + `v0.4.4` + `v0.4.3` + `v0.4.2`)**:
+  - **Guaranteed OOM Prevention (`v0.4.5`)**: Automatic `8,192 MiB` cold-pin cap on `8gb`/`12gb` + `≤36 GiB` RAM + `direct` PLE (respecting physical RAM & Windows commit `12 GiB` margin, floored to `256 MiB`, never emitting `0`), `SAKPUNG_MAX_PINNED_MIB` normalization, and startup host-OOM auto-shrink retry (`8192 → 6144 → 4096 → 2048 MiB`).
+  - **Experimental `-OffloadProfile hybrid` (`v0.4.5`)**: Opt-in LFU promotion + GPU staging via `-OffloadProfile hybrid -CpuThreads 4` (`--offload-profile hybrid --cpu-threads 4`), alongside `-ColdPinMiB` and `-PleNoBuffering`. Default remains `doorbell`; `/health` reports `cold_pin_max_mib`, `cold_pin_reason`, `offload_profile`, `cpu_threads`, `ple_no_buffering`, and `commit_room_mib`.
+  - **Auto `PLE io=direct` Preset (`v0.4.4`)**: Automatically frees `~10.7 GiB` RAM on `VRAM 8 GB + RAM 32 GB` (`8gb`/`12gb` + `≤44 GB` RAM) and `16gb` + `≤20 GB` RAM; manual control via `-PleIo auto|ram|direct` / `--ple-io auto|ram|direct`.
   - **16 GB Blackwell (`RTX 5080`, `sm_120a`) 64K Pure-VRAM KV + `[DB-TILES]` 1024-Row Prefill + `REQ2` Reuse**: Live `35K` Windows agent measurements: **Turn 1 Cold `30.2s` (`~1,156 tok/s`)**, **Turn 2 Cached `0.14s` (`100%` reuse)**, **Cindy live chat `0.15s` TTFT / `306.5 tok/s`**, **concurrent title `461.5 tok/s`**, **zero `503` timeouts**.
-  - **Live Safe-Prose SSE Streaming + `turn_lock` + `2s` `: keep-alive` Heartbeat (`300s` idle)**, **Giant System-Prompt Policy Guard (`MAX_POLICY_SYSTEM_CHARS = 1600`)**, and **USB / HDD / Network Storage Warning Guard** (`>= 45 GB` internal NVMe/SATA SSD recommended; never hard-blocks launch).
+  - **Live Safe-Prose SSE Streaming + `turn_lock` + `2s` `: keep-alive` Heartbeat (`300s` idle)**, **Giant System-Prompt Policy Guard (`MAX_POLICY_SYSTEM_CHARS = 1600`)**, and **USB / HDD / Network Storage Warning Guard**.
 - **Default Uncensored (`λ=1.0`) + Optional Censored/Stock (`λ=0.0`)**: Bundles `runtime/qwen4_refusal_vec_v2.rvec` (`327,704 B`, SHA-256 `9b603218b2d15a9827254349f82867d491608373288d74d9dc94bbed3f25d7f1`), first-launch prompt persisted in `runtime/refusal-mode.json`, changeable anytime via `--uncensored` / `--censored` / `--refusal-lam` (Linux) or `-Uncensored` / `-Censored` / `-RefusalLam` (Windows).
 - **6 Required `PLE4` Model Files** (`~30.9 GiB`, unchanged on Hugging Face; Windows CLI):
   ```powershell
@@ -48,10 +50,11 @@
 - **VRAM-Based 5-Tier Auto-Context (Freely Overrideable via `--max-ctx` / `-MaxCtx` / `--max-context`)**:
   - `8 GB` *(incl. `10 GB`)*: **`96K` (`98,304`)** · `12 GB`: **`128K` (`131,072`)** · `16 GB`: **`256K` (`262,144`)** · `24 GB`: **`512K` (`524,288`)** · `32 GB`: **`1M` (`1,048,576`)**
 
-### Measured Hardware Speeds (`lowbit=0` · Windows Physical & Simulated Reference)
+### Measured Hardware Speeds (`lowbit=0` · Windows & Linux Physical + Simulated Reference)
 
 | Measurement Type | Hardware / Workload | Auto-Context | Measured Result (`lowbit=0`) | Notes / Power Limit / `p28` Hash |
 |---|---|---:|---:|---|
+| **Linux Physical Card** | **RTX 4070 Ti SUPER (`16 GB`, `sm_89`, `v0.4.3` verified)** | **`256K`** | **`190.55 tok/s` avg** · **`213.7` steady** · **code `268.3 tok/s`** | **TTFT `117.0 ms`** · Native Linux x86_64 ELF worker (`sm_89`) |
 | **`v0.4.2` Live Agent** | **RTX 5080 (`16 GB`, `sm_120a`, `64K VRAM KV` + `[DB-TILES]`)** | **`256K`** | Turn 1 Cold **`30.2s`** (`~1,156 tok/s`) · Turn 2 Cached **`0.14s`** (`100%` reuse) | Cindy **`0.15s` / `306.5 tok/s`** · Concurrent title **`461.5 tok/s`** · **zero `503` timeouts** |
 | **Physical Card** | **RTX 5090 (`32 GB`, `sm_120a`)** | `1M` *(auto)* | **`1,105.4 tok/s`** *(embedded `1,106.0`)* · `C=8 1,679.8` · `C=16 2,413.4` | Min limit **`400 W`** *(rated `575 W`, `-30%` / `-175 W`)* · peak **`410.8 W`** (`99.7%` speed vs `575 W`) |
 | **Physical Card** | **RTX 4090 (`24 GB` stock, `sm_89`, `Full-VRAM 24GB`)** | **`512K`** | **`501.8 tok/s`** *(λ=1.0)* · **`500.4 tok/s`** *(λ=0.0)* · `626.3` *(8-cat)* | Min limit **`300 W`** *(rated `450 W`, `-33%`)* · avg **`272.1 W`** (peak **`300.9 W`**) · `λ=1.0` `87f5a8dc9bcf62e7` / `λ=0.0` `960943dc5842bd73` |
@@ -61,7 +64,7 @@
 
 - **`v0.4.1` 50-Turn Korean Hard Topic-Switching Dialogue (`50/50` turns, `λ=1.0`)**: **RTX 4090 (`300 W`, `9,264` tok)** Turn 2–50 median TTFT **`432.4 ms`**, mean **`628.4 tok/s`**, **`49/50`** accuracy · **RTX 5080 (`16 GB`, `13,324` tok)**: mean **`397.2 tok/s`**, **`30/30`** zero-bleed/zero-loop topic switches (`max_tokens >= 512` recommended for verbose tables).
 
-> **한국어 요약 (`v0.4.4` — VRAM 8 GB + RAM 32 GB 환경 최적화 · Windows x64 + Linux x86_64)**: `v0.4.4`는 **VRAM 8 GB + RAM 32 GB (및 8/12 GB VRAM + ≤44 GB RAM)** 환경에서 `99%` RAM 포화·NVMe 페이지파일 스래싱을 막기 위해 자동으로 **`PLE io=direct`** (`~10.7 GiB` RAM 즉시 확보, `-PleIo` / `--ple-io` 수동 제어 지원)를 적용합니다. `16/24/32 GB` VRAM 및 `64+ GB` RAM 환경의 기존 속도는 100% 보존되며, 기존 Windows `v0.4.2`/`v0.4.3` 사용자는 **`43 KB` 초경량 패치 ZIP(`SAKPUNG-Qwen4-v043-to-v044-Win-Patch.zip`)**만 덮어쓰면 `models\`(`30.9 GiB`)와 설정을 그대로 유지한 채 즉시 업그레이드할 수 있습니다. 기존 [`v0.4.3`](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.4.3) ~ [`v0.3.0`](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.3.0) 아카이브와 Hugging Face `30.9 GiB` 모델 가중치는 모두 100% 보존됩니다.
+> **한국어 요약 (`v0.4.5` — VRAM 8 GB + RAM 32 GB OOM 방지 & 실험적 Hybrid 오프로드 · Windows x64 + Linux x86_64)**: `v0.4.5`는 **VRAM 8 GB + RAM 32 GB (및 8/12 GB + ≤36/44 GB RAM)** 환경에서 호스트 RAM/커밋 OOM을 원천 차단하도록 **`8,192 MiB` 자동 Cold-Pin 상한 + 커밋 여유 `12 GiB` 마진 + 기동 OOM 자동 축소 재시도(`8192→6144→4096→2048 MiB`)** 및 실험적 **`-OffloadProfile hybrid`** 옵션을 추가한 무재빌드 패치입니다. 실물 **Linux `RTX 4070 Ti SUPER 16GB`** 에서도 **`190.55 tok/s` 평균 / `213.7` steady / 코드 `268.3 tok/s` / TTFT `117.0 ms`** 동작이 검증되었습니다. 기존 Windows `v0.4.3`/`v0.4.4` 사용자는 **`52 KB` 초경량 패치 ZIP(`SAKPUNG-Qwen4-v044-to-v045-Win-Patch.zip`)**만 덮어쓰면 `models\`(`30.9 GiB`)와 설정을 유지한 채 즉시 업그레이드할 수 있습니다.
 
 ---
 
@@ -71,7 +74,7 @@
 >
 > **RTX 5080 시험판**은 추론 중 같은 토큰 구간이 길게 반복될 때 남은 생성 한도 안에서 한 번 더 시도합니다. 기본값은 꺼짐이며, 아래 벤치마크는 기존 배포판 기준입니다.
 
-![SAKPUNG Qwen4-35B-A3B v0.4.4 Main Benchmark Card](media/SAKPUNG-Qwen4-RTX.png)
+![SAKPUNG Qwen4-35B-A3B v0.4.5 Main Benchmark Card](media/SAKPUNG-Qwen4-RTX.png)
 
 > **Release model (Core Open-Source + Staged Prebuilt Binaries):** The clean-room **`v0.1.0` core engine source** (`sakpung-qwen4-v0.1.0-source.zip`, Apache-2.0) is openly available. The **`v0.3.0` Windows x64 archives** (`sm120a` / `sm89` / `sm86`) bundle optimized binaries with tuned defaults embedded (no external config JSON required); full source publication will follow community feedback. Model weights and benchmark source files are not included — see `MODEL-SHA256SUMS.txt` and `THIRD_PARTY_NOTICES.md`.
 
@@ -229,7 +232,7 @@ Point any OpenAI-compatible client or web UI (Open WebUI, Cherry Studio, SillyTa
 | Multi-slot throughput & concurrent JSON | [`media/SAKPUNG-Qwen4-Parallel-Guide.png`](media/SAKPUNG-Qwen4-Parallel-Guide.png) |
 | Korean 50-turn & 4090 long-context prefill | [`media/SAKPUNG-Qwen4-Korean-50.png`](media/SAKPUNG-Qwen4-Korean-50.png) |
 
-![SAKPUNG Qwen4-35B-A3B v0.4.4 Detail Sheet](media/SAKPUNG-Qwen4-RTX-Detail.png)
+![SAKPUNG Qwen4-35B-A3B v0.4.5 Detail Sheet](media/SAKPUNG-Qwen4-RTX-Detail.png)
 ![Parallel & Concurrent JSON](media/SAKPUNG-Qwen4-Parallel-Guide.png)
 ![Korean 50-Turn & Long-Context](media/SAKPUNG-Qwen4-Korean-50.png)
 
