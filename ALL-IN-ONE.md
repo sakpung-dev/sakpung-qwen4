@@ -101,9 +101,9 @@ Point any OpenAI-compatible client (Open WebUI, Cherry Studio, Cursor, Cline, Py
 
 ---
 
-## 5-Tier Auto-Context & Hybrid KV + Dynamic NTK RoPE
+## VRAM-Based 5-Tier Auto-Context (Freely Overrideable) & Hybrid KV + Dynamic NTK RoPE
 
-Zero flags required: SAKPUNG automatically selects the worker architecture, 4-Tier Lossless Memory budget, RAM/NVMe tier, refusal configuration, and default context length:
+Zero flags required: SAKPUNG automatically selects the worker architecture, 4-Tier Lossless Memory budget, RAM/NVMe tier, refusal configuration, and default context length based on your GPU's VRAM size. Every tier's context length is **freely overrideable / replaceable** anytime via `-MaxCtx <tokens>` (PowerShell/launcher) or `--max-context <tokens>` (direct worker):
 
 | VRAM Tier | Representative GPUs | Memory Mode | Default Auto-Context | Hybrid Hot-VRAM / Lazy-Pinned KV & RoPE |
 |---:|---|---|---|---|
@@ -128,8 +128,8 @@ Every run below uses **100% lossless `FMT_NVFP4` (`lowbit=0`)**. Physical GPU me
 
 | GPU & Architecture | Power Limit & Measured Power Draw | Context | Measured Decode (`lowbit=0`) | Verification / `p28` Hash |
 |---|---|---:|---:|---|
-| **RTX 5090 (`32 GB`, `sm_120a`)** | Min limit **`400 W`** *(rated `575 W`)* · `C=1` avg **`122.9 W`** (peak `410.8 W`) · `C=8` **`78.3 W`** · `C=16` **`90.3 W`** | `v0.3.0` (`v0.4.1` auto `1M`) | **`1,105.4 tok/s`** *(embedded `1,106.0`)* · `C=8` **`1,679.8`** · `C=16` **`2,413.4`** | Physical card verified (`0%` offload, schema `3/3`) |
-| **RTX 4090 (`24 GB` stock, `sm_89`)** | Min limit **`300 W`** *(rated `450 W`)* · `C=1` avg **`272.1 W`** (peak `300.9 W`) | **`512K`** | **`501.8 tok/s`** *(λ=1.0)* · **`500.4 tok/s`** *(λ=0.0)* · `626.3` *(8-cat mean)* | `λ=1.0` **`87f5a8dc9bcf62e7`** (100% bit-identical to `sm_120a`!) · `λ=0.0` **`960943dc5842bd73`** |
+| **RTX 5090 (`32 GB`, `sm_120a`)** | Min limit **`400 W`** *(rated `575 W`, `-30%` / `-175 W`)* · peak **`410.8 W`** (`99.7%` speed vs `575 W`; `C=16` `98.8%` retained) | `v0.3.0` (`v0.4.1` auto `1M`) | **`1,105.4 tok/s`** *(embedded `1,106.0`)* · `C=8` **`1,679.8`** · `C=16` **`2,413.4`** | Physical card verified (`0%` offload, schema `3/3`) |
+| **RTX 4090 (`24 GB` stock, `sm_89`)** | Min limit **`300 W`** *(rated `450 W`, `-33%`)* · `C=1` active-inference avg **`272.1 W`** (peak **`300.9 W`**) | **`512K`** | **`501.8 tok/s`** *(λ=1.0)* · **`500.4 tok/s`** *(λ=0.0)* · `626.3` *(8-cat mean)* | `λ=1.0` **`87f5a8dc9bcf62e7`** (100% bit-identical to `sm_120a`!) · `λ=0.0` **`960943dc5842bd73`** |
 | **RTX 5080 (`16 GB`, `sm_120a`, `4-Tier 16GB`)** | Peak VRAM **`15,322 / 16,303 MiB`** · Prefill **`53.2 ms`** · Hit rate **`96.0%`** | **`256K`** | **`348.9 tok/s`** *(λ=1.0)* · **`344.3 tok/s`** *(λ=0.0; range `342.0–348.9`)* | `λ=1.0` **`87f5a8dc9bcf62e7`** · `λ=0.0` **`960943dc5842bd73`** (`0%` speed penalty) |
 
 ### B. Simulated VRAM-Cap & Low-RAM Measurements (`lowbit=0`, stock `p28` hash `960943dc5842bd73`)
@@ -184,7 +184,7 @@ cmd.exe /c Start-SAKPUNG-Qwen4.bat -DirectWorker -Smoke
 
 ### 1단계 · 압축 풀기 & 내 PC 자동 진단 (`Check-My-PC.bat`)
 1. [v0.4.1 릴리즈](https://github.com/sakpung-dev/sakpung-qwen4/releases/tag/v0.4.1)에서 **`SAKPUNG-Qwen4-AllRTX-AllInOne.zip`** (`88,936,090 B`, `50`개 파일)과 **`.sha256`** 파일을 받아 압축을 풉니다. (한글·공백 경로 지원, 이모지 경로는 Windows ANSI 호환성을 위해 자동 차단)
-2. **`Check-My-PC.bat`**을 더블클릭하면 GPU 메모리를 전혀 쓰지 않고(0-GPU-Load) 내 GPU 세대(`RTX 30 / 40 / 50`), 자동 선택 워커(`sm_86 / sm_89 / sm_120a`), 5단계 자동 컨텍스트(`8GB:96K / 12GB:128K / 16GB:256K / 24GB:512K / 32GB:1M`), RAM/NVMe 모드, 무검열 모드(`auto_selection.refusal` 및 `rvec_ok`), `cublas64_12.dll` 탐색 결과, 모델 파일 상태를 바로 보여줍니다.
+2. **`Check-My-PC.bat`**을 더블클릭하면 GPU 메모리를 전혀 쓰지 않고(0-GPU-Load) 내 GPU 세대(`RTX 30 / 40 / 50`), 자동 선택 워커(`sm_86 / sm_89 / sm_120a`), VRAM 크기에 따른 5단계 자동 컨텍스트(`8GB:96K / 12GB:128K / 16GB:256K / 24GB:512K / 32GB:1M`, `-MaxCtx`로 자유 교체 가능), RAM/NVMe 모드, 무검열 모드(`auto_selection.refusal` 및 `rvec_ok`), `cublas64_12.dll` 탐색 결과, 모델 파일 상태를 바로 보여줍니다.
 
 ### 2단계 · 필수 `PLE4` 모델 파일 6개 받기 (`약 30.9 GiB`)
 모델 가중치는 ZIP에 포함되지 않으며 기존 Hugging Face `v0.4.0` 가중치와 100% 동일합니다. `.\models` 폴더에 아래 6개 파일만 받으세요(`qwen4.ple8`과 같은 폴더에 섞어 두지 마세요):
@@ -205,13 +205,13 @@ hf download sakpung/Qwen4-35B-A3B-NVFP4 qwen4-35b-a3b-nvfp4.sakp qwen4.ple4 draf
 - **실행 모드**:
   - **Mode A (기본 · Python 준비 시)**: `http://127.0.0.1:18772/v1` OpenAI 호환 API 서버 기동 (`/v1/chat/completions`, `/v1/models`, `/health`)
   - **Mode B (Python 미설치 또는 `-DirectWorker`)**: Python 없이 C++/CUDA 네이티브 워커 직접 실행
-- **4계층 무손실 메모리 (`FMT_NVFP4`, `lowbit=0`) & 5단계 자동 컨텍스트**:
+- **4계층 무손실 메모리 (`FMT_NVFP4`, `lowbit=0`) & VRAM 크기에 따른 5단계 자동 컨텍스트 (교체 가능)**:
   - `VRAM_PIN` / `VRAM_SWAP` / `HOST_RAM_COLD` (`>20 GB` RAM) / `NVME_SSD_MMAP_COLD` (`<=20 GB` RAM 자동 메모리 매핑)
-  - **`8 GB → 96K (98,304)`**, **`12 GB → 128K (131,072)`**, **`16 GB → 256K (262,144)`**, **`24 GB → 512K (524,288)`**, **`32 GB → 1M (1,048,576)`** (`256K` 초과는 Progressive Dynamic NTK RoPE 자동 적용).
+  - **`8 GB → 96K (98,304)`**, **`12 GB → 128K (131,072)`**, **`16 GB → 256K (262,144)`**, **`24 GB → 512K (524,288)`**, **`32 GB → 1M (1,048,576)`** (`256K` 초과는 Progressive Dynamic NTK RoPE 자동 적용; 런처 `-MaxCtx <tokens>` 또는 직접 워커 `--max-context <tokens>` 옵션으로 언제든 자유 교체 가능).
 - **실측 속도 및 최저전력 제한 요약 (`lowbit=0`)**:
   - **실물 카드 실측**:
-    - 실물 **RTX 5090 (`32 GB`, `sm_120a`)**: 최저전력 제한 **`400 W`** (정격 `575 W`), `C=1` 실측 평균 **`122.9 W`** (피크 `410.8 W`, `1,105.4 tok/s` / 내장본 `1,106.0`), 다중 슬롯 `C=8` 평균 **`78.3 W`** (`1,679.8 tok/s`) · `C=16` 평균 **`90.3 W`** (`2,413.4 tok/s`), `v0.4.1` 자동 컨텍스트 `1M`
-    - 실물 **RTX 4090 (`순정 24 GB`, `sm_89`, `Full-VRAM 24GB`, `512K`)**: 최저전력 제한 **`300 W`** (정격 `450 W`), `C=1` 실측 평균 **`272.1 W`** (피크 `300.9 W`, 8종 평균 `626.3 tok/s`), `512K` `p28` 기본 무검열 `λ=1.0` **`501.8 tok/s`** (`87f5a8dc9bcf62e7` — `sm_120a`와 100% 비트 동일!) · 순정 `λ=0.0` **`500.4 tok/s`** (`960943dc5842bd73`)
+    - 실물 **RTX 5090 (`32 GB`, `sm_120a`)**: 정격 `575 W` → 최저전력 제한 **`400 W`** (`-30%` / `-175 W`, 피크 **`410.8 W`**, `575 W` 대비 속도 **`99.7%`**, `1,105.4 tok/s` / 내장본 `1,106.0`), 다중 동시 처리 `C=8` **`1,679.8 tok/s`** · `C=16` **`2,413.4 tok/s`** (`98.8%` 유지, 16명 JSON `15.2`배), `v0.4.1` 자동 컨텍스트 `1M`
+    - 실물 **RTX 4090 (`순정 24 GB`, `sm_89`, `Full-VRAM 24GB`, `512K`)**: 정격 `450 W` → 최저전력 제한 **`300 W`** (`-33%`), `C=1` 연산 평균 **`272.1 W`** (피크 **`300.9 W`**, 8종 평균 `626.3 tok/s`), `512K` `p28` 기본 무검열 `λ=1.0` **`501.8 tok/s`** (`87f5a8dc9bcf62e7` — `sm_120a`와 100% 비트 동일!) · 순정 `λ=0.0` **`500.4 tok/s`** (`960943dc5842bd73`)
     - 실물 **RTX 5080 (`16 GB`, `sm_120a`, `4-Tier 16GB`, `256K`)**: 기본 무검열 `λ=1.0` **`348.9 tok/s`** (`87f5a8dc9bcf62e7`) · 순정 `λ=0.0` **`344.3 tok/s`** (구간 `342.0–348.9 tok/s`, 피크 `15,322 / 16,303 MiB`, 프리필 `53.2 ms`, 적중률 `96.0%`, 순정 해시 `960943dc5842bd73`)
   - **VRAM/RAM 상한 시뮬레이션 실측 (순정 해시 `960943dc5842bd73`)**: `sm_120a` `12 GB (128K)` **`270.2 tok/s`**, `8 GB (96K)` **`161.3–162.7 tok/s`**, `8 GB + 16 GB Low-RAM NVMe (96K)` **`91.9 tok/s`** · `sm_89` `16 GB (mix24)` **`365.9 tok/s`**, `12 GB` **`254.6 tok/s`**, `8 GB` **`137.0 tok/s`**
   - **`v0.4.1` 한국어 50턴 단일 세션 하드 주제전환 실측 (`50/50` 완주, 누적 `99`메시지, 하드 주제전환 `30`회 + 불만 전환 `4/4` 무누수, 양 카드 반복루프 `0/50`)**: RTX 4090 (`300 W`, `λ=1.0`, 누적 `9,264` tok) 2~50턴 TTFT 중앙값 **`432.4 ms`**(1턴 `33.0 ms`), 평균 디코드 **`628.4 tok/s`**, 정확도 **`49/50`**(엄격형식 `44/50`) · RTX 5080 (`16 GB` 4계층 무손실, `λ=1.0`, 누적 `13,324` tok) 평균 디코드 **`397.2 tok/s`**, **`30/30`** 무누수·무루프 주제전환(`40/50` 정확도, `37/50` 엄격형식 — `max_tokens=256` 길이 제한으로 인한 표 잘림 투명 공개, 긴 다중 턴 표 응답은 `max_tokens >= 512` 권장)
